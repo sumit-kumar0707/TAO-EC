@@ -1,0 +1,168 @@
+{
+  "video": "data/ped2_test01.mp4",
+  "frames": 180,
+  "size": [
+    360,
+    240
+  ],
+  "tau": 1.5,
+  "prompts": [
+    "a person walking on a footpath",
+    "pedestrians walking",
+    "a person riding a bicycle",
+    "a cyclist riding through a crowd of pedestrians",
+    "a person riding a skateboard",
+    "a skateboarder on a footpath",
+    "a small vehicle or cart driving on a footpath",
+    "a car driving among pedestrians"
+  ],
+  "labels": [
+    "walking",
+    "bicycle",
+    "skateboard",
+    "vehicle"
+  ],
+  "anomalous_frames": [
+    60,
+    70,
+    71,
+    74,
+    83,
+    85,
+    86,
+    89,
+    90,
+    92,
+    93,
+    94,
+    95,
+    96,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    116,
+    117,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    126,
+    128,
+    129,
+    130,
+    131,
+    132,
+    134,
+    136,
+    137,
+    142,
+    143,
+    147,
+    148,
+    149,
+    150,
+    151,
+    152,
+    156,
+    163,
+    164,
+    165,
+    166,
+    167,
+    168,
+    171,
+    172,
+    177,
+    179
+  ],
+  "objects": {
+    "0": {
+      "label": "bicycle",
+      "confidence": 0.9624364376068115,
+      "probs": {
+        "walking": 0.01387900859117508,
+        "bicycle": 0.9624364376068115,
+        "skateboard": 0.008901611901819706,
+        "vehicle": 0.01478300429880619
+      },
+      "first_frame": 85,
+      "last_frame": 179,
+      "frames": 95
+    },
+    "1": {
+      "label": "bicycle",
+      "confidence": 0.961286187171936,
+      "probs": {
+        "walking": 0.013399277813732624,
+        "bicycle": 0.961286187171936,
+        "skateboard": 0.009556181728839874,
+        "vehicle": 0.01575843058526516
+      },
+      "first_frame": 85,
+      "last_frame": 179,
+      "frames": 95
+    },
+    "2": {
+      "label": "bicycle",
+      "confidence": 0.96042799949646,
+      "probs": {
+        "walking": 0.015865109860897064,
+        "bicycle": 0.96042799949646,
+        "skateboard": 0.0076682246290147305,
+        "vehicle": 0.01603873446583748
+      },
+      "first_frame": 85,
+      "last_frame": 179,
+      "frames": 95
+    },
+    "3": {
+      "label": "bicycle",
+      "confidence": 0.9060789346694946,
+      "probs": {
+        "walking": 0.0534278079867363,
+        "bicycle": 0.9060789346694946,
+        "skateboard": 0.015190455131232738,
+        "vehicle": 0.02530272677540779
+      },
+      "first_frame": 85,
+      "last_frame": 179,
+      "frames": 95
+    },
+    "4": {
+      "label": "bicycle",
+      "confidence": 0.9381729364395142,
+      "probs": {
+        "walking": 0.027607377618551254,
+        "bicycle": 0.9381729364395142,
+        "skateboard": 0.01328694075345993,
+        "vehicle": 0.02093283273279667
+      },
+      "first_frame": 85,
+      "last_frame": 179,
+      "frames": 95
+    }
+  },
+  "sam2": {
+    "n_prompts": 13,
+    "n_objects": 5,
+    "n_frames": 180,
+    "seconds": 733.8035731315613
+  },
+  "timing": {
+    "features_normal_s": 1933.900366306305,
+    "features_input_s": 3018.1393110752106,
+    "scoring_s": 2.344932794570923,
+    "sam2_s": 733.8035731315613,
+    "events_s": 7.626299142837524,
+    "render_s": 1.8419973850250244,
+    "total_s": 5722.8791790008545,
+    "pipeline_fps": 0.047506203887160876
+  },
+  "cuda": false
+}

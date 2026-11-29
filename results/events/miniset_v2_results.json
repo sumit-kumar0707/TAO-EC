@@ -1,0 +1,1290 @@
+{
+  "labels": [
+    "normal",
+    "fall",
+    "fight",
+    "accident"
+  ],
+  "prompts": [
+    "people walking normally",
+    "a person doing everyday activities at home",
+    "a quiet street with normal traffic",
+    "people standing and talking calmly",
+    "a person falling down to the ground",
+    "a person collapsing and lying on the floor",
+    "two people fighting and hitting each other",
+    "a violent brawl between people",
+    "people punching and kicking each other",
+    "a road accident with a vehicle crashing",
+    "a car crash on the road",
+    "a vehicle hitting a person or another vehicle"
+  ],
+  "rows": [
+    {
+      "video": "RoadAccidents021_x264.mp4",
+      "true": "accident",
+      "frames": 155,
+      "windows": 8,
+      "xclip_pred": "accident",
+      "xclip_conf": 0.9543133974075317,
+      "xclip_pred_max": "accident",
+      "xclip_probs_mean": [
+        0.024437682703137398,
+        0.00593366427347064,
+        0.015315324068069458,
+        0.9543133974075317
+      ],
+      "xclip_seconds": 1.0964179039001465,
+      "clip_avg_pred": "accident",
+      "clip_avg_conf": 0.781679093837738,
+      "clip_avg_pred_max": "accident",
+      "clip_avg_probs_mean": [
+        0.02694196254014969,
+        0.01433136872947216,
+        0.17704761028289795,
+        0.781679093837738
+      ],
+      "clip_avg_seconds": 0.8006243705749512
+    },
+    {
+      "video": "RoadAccidents027_x264.mp4",
+      "true": "accident",
+      "frames": 104,
+      "windows": 5,
+      "xclip_pred": "accident",
+      "xclip_conf": 0.8456146121025085,
+      "xclip_pred_max": "accident",
+      "xclip_probs_mean": [
+        0.13554272055625916,
+        0.009109982289373875,
+        0.009732680395245552,
+        0.8456146121025085
+      ],
+      "xclip_seconds": 0.23705768585205078,
+      "clip_avg_pred": "accident",
+      "clip_avg_conf": 0.8692962527275085,
+      "clip_avg_pred_max": "accident",
+      "clip_avg_probs_mean": [
+        0.10323865711688995,
+        0.017550718039274216,
+        0.009914355352520943,
+        0.8692962527275085
+      ],
+      "clip_avg_seconds": 0.47878313064575195
+    },
+    {
+      "video": "RoadAccidents043_x264.mp4",
+      "true": "accident",
+      "frames": 187,
+      "windows": 10,
+      "xclip_pred": "accident",
+      "xclip_conf": 0.762061357498169,
+      "xclip_pred_max": "accident",
+      "xclip_probs_mean": [
+        0.07302328199148178,
+        0.039528969675302505,
+        0.12538637220859528,
+        0.762061357498169
+      ],
+      "xclip_seconds": 0.5922770500183105,
+      "clip_avg_pred": "accident",
+      "clip_avg_conf": 0.9751055836677551,
+      "clip_avg_pred_max": "accident",
+      "clip_avg_probs_mean": [
+        0.0004234461230225861,
+        0.017428504303097725,
+        0.007042528595775366,
+        0.9751055836677551
+      ],
+      "clip_avg_seconds": 1.0128226280212402
+    },
+    {
+      "video": "RoadAccidents065_x264.mp4",
+      "true": "accident",
+      "frames": 117,
+      "windows": 6,
+      "xclip_pred": "accident",
+      "xclip_conf": 0.5314705967903137,
+      "xclip_pred_max": "accident",
+      "xclip_probs_mean": [
+        0.42458412051200867,
+        0.027810096740722656,
+        0.016135111451148987,
+        0.5314705967903137
+      ],
+      "xclip_seconds": 0.3542652130126953,
+      "clip_avg_pred": "accident",
+      "clip_avg_conf": 0.8157605528831482,
+      "clip_avg_pred_max": "accident",
+      "clip_avg_probs_mean": [
+        0.012603887356817722,
+        0.01388405542820692,
+        0.15775157511234283,
+        0.8157605528831482
+      ],
+      "clip_avg_seconds": 0.6242210865020752
+    },
+    {
+      "video": "RoadAccidents069_x264.mp4",
+      "true": "accident",
+      "frames": 324,
+      "windows": 12,
+      "xclip_pred": "normal",
+      "xclip_conf": 0.5916514992713928,
+      "xclip_pred_max": "normal",
+      "xclip_probs_mean": [
+        0.5916514992713928,
+        0.01762203685939312,
+        0.007672261446714401,
+        0.3830541670322418
+      ],
+      "xclip_seconds": 0.5721566677093506,
+      "clip_avg_pred": "accident",
+      "clip_avg_conf": 0.6735855937004089,
+      "clip_avg_pred_max": "accident",
+      "clip_avg_probs_mean": [
+        0.054502204060554504,
+        0.017670325934886932,
+        0.25424182415008545,
+        0.6735855937004089
+      ],
+      "clip_avg_seconds": 1.1304385662078857
+    },
+    {
+      "video": "RoadAccidents128_x264.mp4",
+      "true": "accident",
+      "frames": 565,
+      "windows": 12,
+      "xclip_pred": "accident",
+      "xclip_conf": 0.48712512850761414,
+      "xclip_pred_max": "accident",
+      "xclip_probs_mean": [
+        0.35701504349708557,
+        0.06878259032964706,
+        0.08707725256681442,
+        0.48712512850761414
+      ],
+      "xclip_seconds": 0.562901496887207,
+      "clip_avg_pred": "accident",
+      "clip_avg_conf": 0.7751367688179016,
+      "clip_avg_pred_max": "accident",
+      "clip_avg_probs_mean": [
+        0.0019189204322174191,
+        0.14050547778606415,
+        0.08243880420923233,
+        0.7751367688179016
+      ],
+      "clip_avg_seconds": 1.142343282699585
+    },
+    {
+      "video": "RoadAccidents129_x264.mp4",
+      "true": "accident",
+      "frames": 253,
+      "windows": 12,
+      "xclip_pred": "accident",
+      "xclip_conf": 0.73769211769104,
+      "xclip_pred_max": "accident",
+      "xclip_probs_mean": [
+        0.17959384620189667,
+        0.018997637555003166,
+        0.0637163445353508,
+        0.73769211769104
+      ],
+      "xclip_seconds": 0.5517480373382568,
+      "clip_avg_pred": "accident",
+      "clip_avg_conf": 0.8187911510467529,
+      "clip_avg_pred_max": "accident",
+      "clip_avg_probs_mean": [
+        0.006958750542253256,
+        0.017195506021380424,
+        0.15705449879169464,
+        0.8187911510467529
+      ],
+      "clip_avg_seconds": 1.1257097721099854
+    },
+    {
+      "video": "RoadAccidents134_x264.mp4",
+      "true": "accident",
+      "frames": 277,
+      "windows": 12,
+      "xclip_pred": "accident",
+      "xclip_conf": 0.585481584072113,
+      "xclip_pred_max": "accident",
+      "xclip_probs_mean": [
+        0.2613467872142792,
+        0.1124768778681755,
+        0.04069483280181885,
+        0.585481584072113
+      ],
+      "xclip_seconds": 0.5605554580688477,
+      "clip_avg_pred": "accident",
+      "clip_avg_conf": 0.9485478401184082,
+      "clip_avg_pred_max": "accident",
+      "clip_avg_probs_mean": [
+        0.004704724531620741,
+        0.027776166796684265,
+        0.018971256911754608,
+        0.9485478401184082
+      ],
+      "clip_avg_seconds": 1.1331241130828857
+    },
+    {
+      "video": "fall-01-cam0.mp4",
+      "true": "fall",
+      "frames": 160,
+      "windows": 9,
+      "xclip_pred": "fall",
+      "xclip_conf": 0.5116870403289795,
+      "xclip_pred_max": "fall",
+      "xclip_probs_mean": [
+        0.3273623287677765,
+        0.5116870403289795,
+        0.12466171383857727,
+        0.03628889098763466
+      ],
+      "xclip_seconds": 0.4238917827606201,
+      "clip_avg_pred": "normal",
+      "clip_avg_conf": 0.3983674645423889,
+      "clip_avg_pred_max": "fall",
+      "clip_avg_probs_mean": [
+        0.3983674645423889,
+        0.36588895320892334,
+        0.21169859170913696,
+        0.02404494769871235
+      ],
+      "clip_avg_seconds": 0.8657317161560059
+    },
+    {
+      "video": "fall-02-cam0.mp4",
+      "true": "fall",
+      "frames": 110,
+      "windows": 5,
+      "xclip_pred": "fall",
+      "xclip_conf": 0.5000056028366089,
+      "xclip_pred_max": "fall",
+      "xclip_probs_mean": [
+        0.30568423867225647,
+        0.5000056028366089,
+        0.15954479575157166,
+        0.03476540744304657
+      ],
+      "xclip_seconds": 0.24011945724487305,
+      "clip_avg_pred": "fall",
+      "clip_avg_conf": 0.5111678838729858,
+      "clip_avg_pred_max": "fall",
+      "clip_avg_probs_mean": [
+        0.23874540627002716,
+        0.5111678838729858,
+        0.23617534339427948,
+        0.013911334797739983
+      ],
+      "clip_avg_seconds": 0.49811458587646484
+    },
+    {
+      "video": "fall-03-cam0.mp4",
+      "true": "fall",
+      "frames": 215,
+      "windows": 12,
+      "xclip_pred": "normal",
+      "xclip_conf": 0.4382689893245697,
+      "xclip_pred_max": "normal",
+      "xclip_probs_mean": [
+        0.4382689893245697,
+        0.3469673693180084,
+        0.18351061642169952,
+        0.03125301003456116
+      ],
+      "xclip_seconds": 0.6639695167541504,
+      "clip_avg_pred": "normal",
+      "clip_avg_conf": 0.49293777346611023,
+      "clip_avg_pred_max": "fall",
+      "clip_avg_probs_mean": [
+        0.49293777346611023,
+        0.3063715696334839,
+        0.18343091011047363,
+        0.017259757965803146
+      ],
+      "clip_avg_seconds": 1.2478587627410889
+    },
+    {
+      "video": "fall-04-cam0.mp4",
+      "true": "fall",
+      "frames": 96,
+      "windows": 5,
+      "xclip_pred": "fall",
+      "xclip_conf": 0.49202126264572144,
+      "xclip_pred_max": "fall",
+      "xclip_probs_mean": [
+        0.28285080194473267,
+        0.49202126264572144,
+        0.16852331161499023,
+        0.05660463124513626
+      ],
+      "xclip_seconds": 0.29457998275756836,
+      "clip_avg_pred": "fall",
+      "clip_avg_conf": 0.6720816493034363,
+      "clip_avg_pred_max": "fall",
+      "clip_avg_probs_mean": [
+        0.13994179666042328,
+        0.6720816493034363,
+        0.1741512566804886,
+        0.013825319707393646
+      ],
+      "clip_avg_seconds": 0.4817166328430176
+    },
+    {
+      "video": "fall-05-cam0.mp4",
+      "true": "fall",
+      "frames": 151,
+      "windows": 8,
+      "xclip_pred": "fall",
+      "xclip_conf": 0.46690037846565247,
+      "xclip_pred_max": "fall",
+      "xclip_probs_mean": [
+        0.3378039598464966,
+        0.46690037846565247,
+        0.14653392136096954,
+        0.04876171052455902
+      ],
+      "xclip_seconds": 0.3712649345397949,
+      "clip_avg_pred": "fall",
+      "clip_avg_conf": 0.3806091547012329,
+      "clip_avg_pred_max": "fall",
+      "clip_avg_probs_mean": [
+        0.32866987586021423,
+        0.3806091547012329,
+        0.2618657648563385,
+        0.028855254873633385
+      ],
+      "clip_avg_seconds": 0.7613680362701416
+    },
+    {
+      "video": "fall-06-cam0.mp4",
+      "true": "fall",
+      "frames": 100,
+      "windows": 5,
+      "xclip_pred": "fall",
+      "xclip_conf": 0.49161869287490845,
+      "xclip_pred_max": "fall",
+      "xclip_probs_mean": [
+        0.24177081882953644,
+        0.49161869287490845,
+        0.19220060110092163,
+        0.07440990209579468
+      ],
+      "xclip_seconds": 0.22629070281982422,
+      "clip_avg_pred": "fall",
+      "clip_avg_conf": 0.7581340074539185,
+      "clip_avg_pred_max": "fall",
+      "clip_avg_probs_mean": [
+        0.09372857958078384,
+        0.7581340074539185,
+        0.13603703677654266,
+        0.012100333347916603
+      ],
+      "clip_avg_seconds": 0.4815993309020996
+    },
+    {
+      "video": "fall-07-cam0.mp4",
+      "true": "fall",
+      "frames": 156,
+      "windows": 8,
+      "xclip_pred": "fall",
+      "xclip_conf": 0.45575857162475586,
+      "xclip_pred_max": "fall",
+      "xclip_probs_mean": [
+        0.38237476348876953,
+        0.45575857162475586,
+        0.11860828101634979,
+        0.043258361518383026
+      ],
+      "xclip_seconds": 0.3658714294433594,
+      "clip_avg_pred": "fall",
+      "clip_avg_conf": 0.5142654180526733,
+      "clip_avg_pred_max": "fall",
+      "clip_avg_probs_mean": [
+        0.2594892084598541,
+        0.5142654180526733,
+        0.20310640335083008,
+        0.023138925433158875
+      ],
+      "clip_avg_seconds": 0.7628638744354248
+    },
+    {
+      "video": "fall-08-cam0.mp4",
+      "true": "fall",
+      "frames": 91,
+      "windows": 4,
+      "xclip_pred": "fall",
+      "xclip_conf": 0.47958648204803467,
+      "xclip_pred_max": "fall",
+      "xclip_probs_mean": [
+        0.3550413250923157,
+        0.47958648204803467,
+        0.14365166425704956,
+        0.021720532327890396
+      ],
+      "xclip_seconds": 0.179368257522583,
+      "clip_avg_pred": "fall",
+      "clip_avg_conf": 0.5600603222846985,
+      "clip_avg_pred_max": "fall",
+      "clip_avg_probs_mean": [
+        0.21007657051086426,
+        0.5600603222846985,
+        0.2101520448923111,
+        0.019711047410964966
+      ],
+      "clip_avg_seconds": 0.3787672519683838
+    },
+    {
+      "video": "Fighting005_x264.mp4",
+      "true": "fight",
+      "frames": 1784,
+      "windows": 12,
+      "xclip_pred": "normal",
+      "xclip_conf": 0.5151024460792542,
+      "xclip_pred_max": "normal",
+      "xclip_probs_mean": [
+        0.5151024460792542,
+        0.13624559342861176,
+        0.152448832988739,
+        0.19620317220687866
+      ],
+      "xclip_seconds": 0.567044734954834,
+      "clip_avg_pred": "fight",
+      "clip_avg_conf": 0.6826831698417664,
+      "clip_avg_pred_max": "fight",
+      "clip_avg_probs_mean": [
+        0.12268536537885666,
+        0.16510482132434845,
+        0.6826831698417664,
+        0.02952657639980316
+      ],
+      "clip_avg_seconds": 1.1426048278808594
+    },
+    {
+      "video": "Fighting006_x264.mp4",
+      "true": "fight",
+      "frames": 944,
+      "windows": 12,
+      "xclip_pred": "fight",
+      "xclip_conf": 0.43415725231170654,
+      "xclip_pred_max": "fight",
+      "xclip_probs_mean": [
+        0.1655200570821762,
+        0.2316739410161972,
+        0.43415725231170654,
+        0.16864867508411407
+      ],
+      "xclip_seconds": 0.5525491237640381,
+      "clip_avg_pred": "fight",
+      "clip_avg_conf": 0.8372988104820251,
+      "clip_avg_pred_max": "fight",
+      "clip_avg_probs_mean": [
+        0.016381530091166496,
+        0.13972406089305878,
+        0.8372988104820251,
+        0.006595635786652565
+      ],
+      "clip_avg_seconds": 1.225391149520874
+    },
+    {
+      "video": "Fighting018_x264.mp4",
+      "true": "fight",
+      "frames": 1389,
+      "windows": 12,
+      "xclip_pred": "fall",
+      "xclip_conf": 0.4144812524318695,
+      "xclip_pred_max": "fall",
+      "xclip_probs_mean": [
+        0.21745389699935913,
+        0.4144812524318695,
+        0.2753388285636902,
+        0.09272605180740356
+      ],
+      "xclip_seconds": 0.6455318927764893,
+      "clip_avg_pred": "fall",
+      "clip_avg_conf": 0.5434957146644592,
+      "clip_avg_pred_max": "fall",
+      "clip_avg_probs_mean": [
+        0.039387427270412445,
+        0.5434957146644592,
+        0.377054899930954,
+        0.04006199166178703
+      ],
+      "clip_avg_seconds": 1.1410844326019287
+    },
+    {
+      "video": "Fighting023_x264.mp4",
+      "true": "fight",
+      "frames": 1025,
+      "windows": 12,
+      "xclip_pred": "normal",
+      "xclip_conf": 0.2995694577693939,
+      "xclip_pred_max": "accident",
+      "xclip_probs_mean": [
+        0.2995694577693939,
+        0.17597360908985138,
+        0.24725967645645142,
+        0.2771972119808197
+      ],
+      "xclip_seconds": 0.5513315200805664,
+      "clip_avg_pred": "fight",
+      "clip_avg_conf": 0.42209696769714355,
+      "clip_avg_pred_max": "fight",
+      "clip_avg_probs_mean": [
+        0.03856169059872627,
+        0.32252466678619385,
+        0.42209696769714355,
+        0.216816708445549
+      ],
+      "clip_avg_seconds": 1.1541426181793213
+    },
+    {
+      "video": "Fighting033_x264.mp4",
+      "true": "fight",
+      "frames": 1105,
+      "windows": 12,
+      "xclip_pred": "normal",
+      "xclip_conf": 0.38089779019355774,
+      "xclip_pred_max": "normal",
+      "xclip_probs_mean": [
+        0.38089779019355774,
+        0.1523730605840683,
+        0.34680643677711487,
+        0.11992272734642029
+      ],
+      "xclip_seconds": 0.5550076961517334,
+      "clip_avg_pred": "fall",
+      "clip_avg_conf": 0.44358184933662415,
+      "clip_avg_pred_max": "fall",
+      "clip_avg_probs_mean": [
+        0.33168455958366394,
+        0.44358184933662415,
+        0.22304457426071167,
+        0.0016890171682462096
+      ],
+      "clip_avg_seconds": 1.1478822231292725
+    },
+    {
+      "video": "Fighting035_x264.mp4",
+      "true": "fight",
+      "frames": 961,
+      "windows": 12,
+      "xclip_pred": "normal",
+      "xclip_conf": 0.4429023563861847,
+      "xclip_pred_max": "fall",
+      "xclip_probs_mean": [
+        0.4429023563861847,
+        0.2704881429672241,
+        0.20359303057193756,
+        0.08301649242639542
+      ],
+      "xclip_seconds": 0.547971248626709,
+      "clip_avg_pred": "fight",
+      "clip_avg_conf": 0.5750390887260437,
+      "clip_avg_pred_max": "fight",
+      "clip_avg_probs_mean": [
+        0.06434467434883118,
+        0.2973118722438812,
+        0.5750390887260437,
+        0.06330441683530807
+      ],
+      "clip_avg_seconds": 1.1617703437805176
+    },
+    {
+      "video": "Fighting038_x264.mp4",
+      "true": "fight",
+      "frames": 803,
+      "windows": 12,
+      "xclip_pred": "accident",
+      "xclip_conf": 0.4321262836456299,
+      "xclip_pred_max": "accident",
+      "xclip_probs_mean": [
+        0.2210870236158371,
+        0.1371336281299591,
+        0.20965300500392914,
+        0.4321262836456299
+      ],
+      "xclip_seconds": 0.6572933197021484,
+      "clip_avg_pred": "fight",
+      "clip_avg_conf": 0.9405460953712463,
+      "clip_avg_pred_max": "fight",
+      "clip_avg_probs_mean": [
+        0.02883247099816799,
+        0.026957347989082336,
+        0.9405460953712463,
+        0.003664148971438408
+      ],
+      "clip_avg_seconds": 1.2559916973114014
+    },
+    {
+      "video": "Fighting049_x264.mp4",
+      "true": "fight",
+      "frames": 1550,
+      "windows": 12,
+      "xclip_pred": "fight",
+      "xclip_conf": 0.3391917943954468,
+      "xclip_pred_max": "fight",
+      "xclip_probs_mean": [
+        0.24939574301242828,
+        0.25869545340538025,
+        0.3391917943954468,
+        0.15271694958209991
+      ],
+      "xclip_seconds": 0.5598890781402588,
+      "clip_avg_pred": "fight",
+      "clip_avg_conf": 0.6630062460899353,
+      "clip_avg_pred_max": "fight",
+      "clip_avg_probs_mean": [
+        0.12321561574935913,
+        0.20329515635967255,
+        0.6630062460899353,
+        0.0104829715564847
+      ],
+      "clip_avg_seconds": 1.1580588817596436
+    },
+    {
+      "video": "Normal_Videos_063_x264.mp4",
+      "true": "normal",
+      "frames": 355,
+      "windows": 12,
+      "xclip_pred": "accident",
+      "xclip_conf": 0.3825250566005707,
+      "xclip_pred_max": "accident",
+      "xclip_probs_mean": [
+        0.19281069934368134,
+        0.1612113118171692,
+        0.2634529769420624,
+        0.3825250566005707
+      ],
+      "xclip_seconds": 0.5399765968322754,
+      "clip_avg_pred": "fight",
+      "clip_avg_conf": 0.6100654006004333,
+      "clip_avg_pred_max": "fight",
+      "clip_avg_probs_mean": [
+        0.36782047152519226,
+        0.019740233197808266,
+        0.6100654006004333,
+        0.002373938914388418
+      ],
+      "clip_avg_seconds": 1.1454505920410156
+    },
+    {
+      "video": "Normal_Videos_345_x264.mp4",
+      "true": "normal",
+      "frames": 209,
+      "windows": 12,
+      "xclip_pred": "normal",
+      "xclip_conf": 0.6012119054794312,
+      "xclip_pred_max": "normal",
+      "xclip_probs_mean": [
+        0.6012119054794312,
+        0.14629267156124115,
+        0.15811698138713837,
+        0.09437840431928635
+      ],
+      "xclip_seconds": 0.5659530162811279,
+      "clip_avg_pred": "normal",
+      "clip_avg_conf": 0.5541002154350281,
+      "clip_avg_pred_max": "normal",
+      "clip_avg_probs_mean": [
+        0.5541002154350281,
+        0.021982407197356224,
+        0.42322108149528503,
+        0.0006963281775824726
+      ],
+      "clip_avg_seconds": 1.1656861305236816
+    },
+    {
+      "video": "Normal_Videos_745_x264.mp4",
+      "true": "normal",
+      "frames": 305,
+      "windows": 12,
+      "xclip_pred": "normal",
+      "xclip_conf": 0.36358582973480225,
+      "xclip_pred_max": "normal",
+      "xclip_probs_mean": [
+        0.36358582973480225,
+        0.05819065868854523,
+        0.34704625606536865,
+        0.23117734491825104
+      ],
+      "xclip_seconds": 0.5590124130249023,
+      "clip_avg_pred": "normal",
+      "clip_avg_conf": 0.47503718733787537,
+      "clip_avg_pred_max": "normal",
+      "clip_avg_probs_mean": [
+        0.47503718733787537,
+        0.05688169598579407,
+        0.454463392496109,
+        0.01361773069947958
+      ],
+      "clip_avg_seconds": 1.16105055809021
+    },
+    {
+      "video": "Normal_Videos_878_x264.mp4",
+      "true": "normal",
+      "frames": 265,
+      "windows": 12,
+      "xclip_pred": "accident",
+      "xclip_conf": 0.4958450496196747,
+      "xclip_pred_max": "accident",
+      "xclip_probs_mean": [
+        0.419903963804245,
+        0.06561152637004852,
+        0.018639441579580307,
+        0.4958450496196747
+      ],
+      "xclip_seconds": 0.6065514087677002,
+      "clip_avg_pred": "accident",
+      "clip_avg_conf": 0.899638831615448,
+      "clip_avg_pred_max": "accident",
+      "clip_avg_probs_mean": [
+        0.06989029049873352,
+        0.010157360695302486,
+        0.020313546061515808,
+        0.899638831615448
+      ],
+      "clip_avg_seconds": 1.2448654174804688
+    },
+    {
+      "video": "Normal_Videos_881_x264.mp4",
+      "true": "normal",
+      "frames": 224,
+      "windows": 12,
+      "xclip_pred": "normal",
+      "xclip_conf": 0.6779291033744812,
+      "xclip_pred_max": "normal",
+      "xclip_probs_mean": [
+        0.6779291033744812,
+        0.05159269645810127,
+        0.22795729339122772,
+        0.0425209105014801
+      ],
+      "xclip_seconds": 0.6881604194641113,
+      "clip_avg_pred": "normal",
+      "clip_avg_conf": 0.7903087139129639,
+      "clip_avg_pred_max": "normal",
+      "clip_avg_probs_mean": [
+        0.7903087139129639,
+        0.05074157938361168,
+        0.1561698168516159,
+        0.002779964357614517
+      ],
+      "clip_avg_seconds": 1.2102317810058594
+    },
+    {
+      "video": "Normal_Videos_885_x264.mp4",
+      "true": "normal",
+      "frames": 474,
+      "windows": 12,
+      "xclip_pred": "normal",
+      "xclip_conf": 0.6751108169555664,
+      "xclip_pred_max": "normal",
+      "xclip_probs_mean": [
+        0.6751108169555664,
+        0.13225522637367249,
+        0.03202971816062927,
+        0.16060422360897064
+      ],
+      "xclip_seconds": 0.5430827140808105,
+      "clip_avg_pred": "normal",
+      "clip_avg_conf": 0.5085892081260681,
+      "clip_avg_pred_max": "normal",
+      "clip_avg_probs_mean": [
+        0.5085892081260681,
+        0.24113810062408447,
+        0.21442626416683197,
+        0.03584643825888634
+      ],
+      "clip_avg_seconds": 1.177187442779541
+    },
+    {
+      "video": "Normal_Videos_888_x264.mp4",
+      "true": "normal",
+      "frames": 574,
+      "windows": 12,
+      "xclip_pred": "normal",
+      "xclip_conf": 0.5667669177055359,
+      "xclip_pred_max": "normal",
+      "xclip_probs_mean": [
+        0.5667669177055359,
+        0.04265256226062775,
+        0.18770098686218262,
+        0.20287954807281494
+      ],
+      "xclip_seconds": 0.5599310398101807,
+      "clip_avg_pred": "fight",
+      "clip_avg_conf": 0.5987346768379211,
+      "clip_avg_pred_max": "fight",
+      "clip_avg_probs_mean": [
+        0.3547886610031128,
+        0.03449135646224022,
+        0.5987346768379211,
+        0.011985412798821926
+      ],
+      "clip_avg_seconds": 1.1908304691314697
+    },
+    {
+      "video": "Normal_Videos_889_x264.mp4",
+      "true": "normal",
+      "frames": 314,
+      "windows": 12,
+      "xclip_pred": "normal",
+      "xclip_conf": 0.33111807703971863,
+      "xclip_pred_max": "fight",
+      "xclip_probs_mean": [
+        0.33111807703971863,
+        0.0598592571914196,
+        0.3222995102405548,
+        0.28672319650650024
+      ],
+      "xclip_seconds": 0.5680050849914551,
+      "clip_avg_pred": "fight",
+      "clip_avg_conf": 0.5255556106567383,
+      "clip_avg_pred_max": "fight",
+      "clip_avg_probs_mean": [
+        0.2612803876399994,
+        0.12283364683389664,
+        0.5255556106567383,
+        0.09033031016588211
+      ],
+      "clip_avg_seconds": 1.1849279403686523
+    },
+    {
+      "video": "adl-01-cam0.mp4",
+      "true": "normal",
+      "frames": 150,
+      "windows": 8,
+      "xclip_pred": "normal",
+      "xclip_conf": 0.5615255236625671,
+      "xclip_pred_max": "normal",
+      "xclip_probs_mean": [
+        0.5615255236625671,
+        0.305772602558136,
+        0.10751326382160187,
+        0.025188548490405083
+      ],
+      "xclip_seconds": 0.37269067764282227,
+      "clip_avg_pred": "fall",
+      "clip_avg_conf": 0.4331675171852112,
+      "clip_avg_pred_max": "fall",
+      "clip_avg_probs_mean": [
+        0.41956639289855957,
+        0.4331675171852112,
+        0.14169858396053314,
+        0.005567452870309353
+      ],
+      "clip_avg_seconds": 0.7946197986602783
+    },
+    {
+      "video": "adl-02-cam0.mp4",
+      "true": "normal",
+      "frames": 180,
+      "windows": 10,
+      "xclip_pred": "normal",
+      "xclip_conf": 0.5528651475906372,
+      "xclip_pred_max": "normal",
+      "xclip_probs_mean": [
+        0.5528651475906372,
+        0.3208511173725128,
+        0.09189120680093765,
+        0.03439255803823471
+      ],
+      "xclip_seconds": 0.4818286895751953,
+      "clip_avg_pred": "normal",
+      "clip_avg_conf": 0.49499621987342834,
+      "clip_avg_pred_max": "normal",
+      "clip_avg_probs_mean": [
+        0.49499621987342834,
+        0.3249388337135315,
+        0.17430229485034943,
+        0.00576269393786788
+      ],
+      "clip_avg_seconds": 1.0345799922943115
+    },
+    {
+      "video": "adl-03-cam0.mp4",
+      "true": "normal",
+      "frames": 180,
+      "windows": 10,
+      "xclip_pred": "normal",
+      "xclip_conf": 0.4961261749267578,
+      "xclip_pred_max": "normal",
+      "xclip_probs_mean": [
+        0.4961261749267578,
+        0.35532456636428833,
+        0.11478954553604126,
+        0.03375969082117081
+      ],
+      "xclip_seconds": 0.5649921894073486,
+      "clip_avg_pred": "fall",
+      "clip_avg_conf": 0.528805136680603,
+      "clip_avg_pred_max": "fall",
+      "clip_avg_probs_mean": [
+        0.3422524333000183,
+        0.528805136680603,
+        0.12414860725402832,
+        0.004793860018253326
+      ],
+      "clip_avg_seconds": 1.070812702178955
+    },
+    {
+      "video": "adl-04-cam0.mp4",
+      "true": "normal",
+      "frames": 150,
+      "windows": 8,
+      "xclip_pred": "normal",
+      "xclip_conf": 0.56318598985672,
+      "xclip_pred_max": "normal",
+      "xclip_probs_mean": [
+        0.56318598985672,
+        0.314297616481781,
+        0.09871445596218109,
+        0.0238018911331892
+      ],
+      "xclip_seconds": 0.412700891494751,
+      "clip_avg_pred": "normal",
+      "clip_avg_conf": 0.4971339702606201,
+      "clip_avg_pred_max": "normal",
+      "clip_avg_probs_mean": [
+        0.4971339702606201,
+        0.33969664573669434,
+        0.15778101980686188,
+        0.005388366989791393
+      ],
+      "clip_avg_seconds": 0.7903766632080078
+    },
+    {
+      "video": "adl-05-cam0.mp4",
+      "true": "normal",
+      "frames": 180,
+      "windows": 10,
+      "xclip_pred": "normal",
+      "xclip_conf": 0.5290265083312988,
+      "xclip_pred_max": "normal",
+      "xclip_probs_mean": [
+        0.5290265083312988,
+        0.33607012033462524,
+        0.10643192380666733,
+        0.02847139909863472
+      ],
+      "xclip_seconds": 0.4642925262451172,
+      "clip_avg_pred": "normal",
+      "clip_avg_conf": 0.45291128754615784,
+      "clip_avg_pred_max": "normal",
+      "clip_avg_probs_mean": [
+        0.45291128754615784,
+        0.3716515898704529,
+        0.17020530998706818,
+        0.005231864284723997
+      ],
+      "clip_avg_seconds": 0.9971041679382324
+    },
+    {
+      "video": "adl-06-cam0.mp4",
+      "true": "normal",
+      "frames": 230,
+      "windows": 12,
+      "xclip_pred": "normal",
+      "xclip_conf": 0.5178334712982178,
+      "xclip_pred_max": "normal",
+      "xclip_probs_mean": [
+        0.5178334712982178,
+        0.33256492018699646,
+        0.11831173300743103,
+        0.03128993883728981
+      ],
+      "xclip_seconds": 0.5681881904602051,
+      "clip_avg_pred": "normal",
+      "clip_avg_conf": 0.4226905107498169,
+      "clip_avg_pred_max": "fall",
+      "clip_avg_probs_mean": [
+        0.4226905107498169,
+        0.42067626118659973,
+        0.1521219164133072,
+        0.004511295352131128
+      ],
+      "clip_avg_seconds": 1.1976189613342285
+    },
+    {
+      "video": "adl-07-cam0.mp4",
+      "true": "normal",
+      "frames": 180,
+      "windows": 10,
+      "xclip_pred": "normal",
+      "xclip_conf": 0.5888162851333618,
+      "xclip_pred_max": "normal",
+      "xclip_probs_mean": [
+        0.5888162851333618,
+        0.28929024934768677,
+        0.09460688382387161,
+        0.02728654071688652
+      ],
+      "xclip_seconds": 0.47166872024536133,
+      "clip_avg_pred": "normal",
+      "clip_avg_conf": 0.49539273977279663,
+      "clip_avg_pred_max": "normal",
+      "clip_avg_probs_mean": [
+        0.49539273977279663,
+        0.3355541527271271,
+        0.1624460220336914,
+        0.006607121787965298
+      ],
+      "clip_avg_seconds": 0.9999258518218994
+    },
+    {
+      "video": "adl-08-cam0.mp4",
+      "true": "normal",
+      "frames": 180,
+      "windows": 10,
+      "xclip_pred": "normal",
+      "xclip_conf": 0.5529837608337402,
+      "xclip_pred_max": "normal",
+      "xclip_probs_mean": [
+        0.5529837608337402,
+        0.3195880055427551,
+        0.09374832361936569,
+        0.03367989510297775
+      ],
+      "xclip_seconds": 0.47693967819213867,
+      "clip_avg_pred": "normal",
+      "clip_avg_conf": 0.46977800130844116,
+      "clip_avg_pred_max": "normal",
+      "clip_avg_probs_mean": [
+        0.46977800130844116,
+        0.3662227690219879,
+        0.15751682221889496,
+        0.006482356693595648
+      ],
+      "clip_avg_seconds": 1.0274975299835205
+    }
+  ],
+  "metrics": {
+    "xclip_mean": {
+      "accuracy": 0.75,
+      "per_class": {
+        "normal": {
+          "precision": 0.7,
+          "recall": 0.875,
+          "f1": 0.7777777777777778,
+          "support": 16
+        },
+        "fall": {
+          "precision": 0.875,
+          "recall": 0.875,
+          "f1": 0.875,
+          "support": 8
+        },
+        "fight": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4,
+          "support": 8
+        },
+        "accident": {
+          "precision": 0.7,
+          "recall": 0.875,
+          "f1": 0.7777777777777778,
+          "support": 8
+        }
+      },
+      "macro_f1": 0.7076388888888888,
+      "confusion": [
+        [
+          14,
+          0,
+          0,
+          2
+        ],
+        [
+          1,
+          7,
+          0,
+          0
+        ],
+        [
+          4,
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          7
+        ]
+      ]
+    },
+    "xclip_max": {
+      "accuracy": 0.725,
+      "per_class": {
+        "normal": {
+          "precision": 0.7647058823529411,
+          "recall": 0.8125,
+          "f1": 0.7878787878787878,
+          "support": 16
+        },
+        "fall": {
+          "precision": 0.7777777777777778,
+          "recall": 0.875,
+          "f1": 0.8235294117647058,
+          "support": 8
+        },
+        "fight": {
+          "precision": 0.6666666666666666,
+          "recall": 0.25,
+          "f1": 0.36363636363636365,
+          "support": 8
+        },
+        "accident": {
+          "precision": 0.6363636363636364,
+          "recall": 0.875,
+          "f1": 0.7368421052631579,
+          "support": 8
+        }
+      },
+      "macro_f1": 0.6779716671357539,
+      "confusion": [
+        [
+          13,
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          7,
+          0,
+          0
+        ],
+        [
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          1,
+          0,
+          0,
+          7
+        ]
+      ]
+    },
+    "clip_avg_mean": {
+      "accuracy": 0.75,
+      "per_class": {
+        "normal": {
+          "precision": 0.8333333333333334,
+          "recall": 0.625,
+          "f1": 0.7142857142857143,
+          "support": 16
+        },
+        "fall": {
+          "precision": 0.6,
+          "recall": 0.75,
+          "f1": 0.6666666666666666,
+          "support": 8
+        },
+        "fight": {
+          "precision": 0.6666666666666666,
+          "recall": 0.75,
+          "f1": 0.7058823529411765,
+          "support": 8
+        },
+        "accident": {
+          "precision": 0.8888888888888888,
+          "recall": 1.0,
+          "f1": 0.9411764705882353,
+          "support": 8
+        }
+      },
+      "macro_f1": 0.7570028011204482,
+      "confusion": [
+        [
+          10,
+          2,
+          3,
+          1
+        ],
+        [
+          2,
+          6,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          8
+        ]
+      ]
+    },
+    "clip_avg_max": {
+      "accuracy": 0.775,
+      "per_class": {
+        "normal": {
+          "precision": 1.0,
+          "recall": 0.5625,
+          "f1": 0.72,
+          "support": 16
+        },
+        "fall": {
+          "precision": 0.6153846153846154,
+          "recall": 1.0,
+          "f1": 0.7619047619047619,
+          "support": 8
+        },
+        "fight": {
+          "precision": 0.6666666666666666,
+          "recall": 0.75,
+          "f1": 0.7058823529411765,
+          "support": 8
+        },
+        "accident": {
+          "precision": 0.8888888888888888,
+          "recall": 1.0,
+          "f1": 0.9411764705882353,
+          "support": 8
+        }
+      },
+      "macro_f1": 0.7822408963585434,
+      "confusion": [
+        [
+          9,
+          3,
+          3,
+          1
+        ],
+        [
+          0,
+          8,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          8
+        ]
+      ]
+    }
+  }
+}

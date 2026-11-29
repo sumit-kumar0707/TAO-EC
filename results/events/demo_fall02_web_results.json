@@ -1,0 +1,111 @@
+{
+  "video": "data/events/fall-02-cam0-rgb.mp4",
+  "frames": 110,
+  "fps": 30.0,
+  "size": [
+    320,
+    240
+  ],
+  "tau": 1.5,
+  "normal": "data/events/adl-02-cam0-rgb.mp4",
+  "prompts": [
+    "people walking normally",
+    "a person doing everyday activities at home",
+    "a quiet street with normal traffic",
+    "people standing and talking calmly",
+    "a person falling down to the ground",
+    "a person collapsing and lying on the floor",
+    "two people fighting and hitting each other",
+    "a violent brawl between people",
+    "people punching and kicking each other",
+    "a road accident with a vehicle crashing",
+    "a car crash on the road",
+    "a vehicle hitting a person or another vehicle"
+  ],
+  "labels": [
+    "normal",
+    "fall",
+    "fight",
+    "accident"
+  ],
+  "anomalous_frames": [
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    92
+  ],
+  "objects": {
+    "0": {
+      "label": "fall",
+      "confidence": 0.8320086002349854,
+      "probs": {
+        "normal": 0.09012836217880249,
+        "fall": 0.8320086002349854,
+        "fight": 0.030123237520456314,
+        "accident": 0.04773971065878868
+      },
+      "first_frame": 0,
+      "last_frame": 91,
+      "frames": 92
+    }
+  },
+  "sam2": {
+    "n_prompts": 10,
+    "n_objects": 1,
+    "n_frames": 110,
+    "entering_objects": [],
+    "seconds": 123.0578966140747
+  },
+  "timing": {
+    "features_normal_s": 311.2138659954071,
+    "features_input_s": 355.49854612350464,
+    "scoring_s": 0.22599267959594727,
+    "sam2_s": 123.0578966140747,
+    "events_s": 0.7191534042358398,
+    "render_s": 1.5982613563537598,
+    "total_s": 802.5442564487457,
+    "pipeline_fps": 0.22388193797356126
+  },
+  "cuda": false
+}

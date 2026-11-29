@@ -1,0 +1,92 @@
+{
+  "video": "data/events/fall-01-cam0-rgb.mp4",
+  "frames": 160,
+  "fps": 30.0,
+  "size": [
+    320,
+    240
+  ],
+  "tau": 1.5,
+  "normal": "data/events/adl-01-cam0-rgb.mp4",
+  "prompts": [
+    "people walking normally",
+    "a person doing everyday activities at home",
+    "a quiet street with normal traffic",
+    "people standing and talking calmly",
+    "a person falling down to the ground",
+    "a person collapsing and lying on the floor",
+    "two people fighting and hitting each other",
+    "a violent brawl between people",
+    "people punching and kicking each other",
+    "a road accident with a vehicle crashing",
+    "a car crash on the road",
+    "a vehicle hitting a person or another vehicle"
+  ],
+  "labels": [
+    "normal",
+    "fall",
+    "fight",
+    "accident"
+  ],
+  "anomalous_frames": [
+    97,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    122,
+    123,
+    125,
+    126,
+    127,
+    128,
+    135
+  ],
+  "objects": {
+    "0": {
+      "label": "fall",
+      "confidence": 0.8941774964332581,
+      "probs": {
+        "normal": 0.0550229512155056,
+        "fall": 0.8941774964332581,
+        "fight": 0.020780369639396667,
+        "accident": 0.030019154772162437
+      },
+      "first_frame": 0,
+      "last_frame": 159,
+      "frames": 160
+    }
+  },
+  "sam2": {
+    "n_prompts": 8,
+    "n_objects": 1,
+    "n_frames": 160,
+    "entering_objects": [],
+    "seconds": 156.76242685317993
+  },
+  "timing": {
+    "features_normal_s": 399.8244972229004,
+    "features_input_s": 603.4426898956299,
+    "scoring_s": 0.26093196868896484,
+    "sam2_s": 156.76242685317993,
+    "events_s": 0.708604097366333,
+    "render_s": 1.1544363498687744,
+    "total_s": 1193.7029535770416,
+    "pipeline_fps": 0.20154218661480544
+  },
+  "cuda": false
+}

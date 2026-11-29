@@ -1,0 +1,22 @@
+{
+  "train_clips": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "test_clips": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "velocity+deep": {
+    "micro_auc": 98.63736543188946,
+    "macro_auc": 99.45578231292517
+  },
+  "velocity+pose+deep": {
+    "micro_auc": 98.19021785199627,
+    "macro_auc": 99.66692380786483
+  }
+}

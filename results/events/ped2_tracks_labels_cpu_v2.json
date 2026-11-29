@@ -1,0 +1,245 @@
+{
+  "labels": [
+    "walking",
+    "bicycle",
+    "skateboard",
+    "vehicle"
+  ],
+  "prompts": [
+    "a person walking on a footpath",
+    "pedestrians walking",
+    "a person riding a bicycle",
+    "a cyclist riding through a crowd of pedestrians",
+    "a person riding a skateboard",
+    "a skateboarder on a footpath",
+    "a small vehicle or cart driving on a footpath",
+    "a car driving among pedestrians"
+  ],
+  "rows": [
+    {
+      "clip": 1,
+      "object": 0,
+      "frames": 133,
+      "first_frame": 47,
+      "last_frame": 179,
+      "xclip_label": "bicycle",
+      "xclip_conf": 0.913662314414978,
+      "clip_label": "bicycle",
+      "clip_conf": 0.6153237819671631,
+      "xclip_probs": [
+        0.02797822095453739,
+        0.913662314414978,
+        0.033362407237291336,
+        0.024997049942612648
+      ],
+      "clip_probs": [
+        0.16443181037902832,
+        0.6153237819671631,
+        0.18751485645771027,
+        0.03272954747080803
+      ],
+      "xclip_seconds": 0.6313157081604004,
+      "clip_seconds": 1.737637996673584
+    },
+    {
+      "clip": 2,
+      "object": 2,
+      "frames": 166,
+      "first_frame": 0,
+      "last_frame": 179,
+      "xclip_label": "bicycle",
+      "xclip_conf": 0.6256122589111328,
+      "clip_label": "walking",
+      "clip_conf": 0.8530118465423584,
+      "xclip_probs": [
+        0.25072914361953735,
+        0.6256122589111328,
+        0.058165572583675385,
+        0.06549295783042908
+      ],
+      "clip_probs": [
+        0.8530118465423584,
+        0.04039373621344566,
+        0.07598051428794861,
+        0.030613956972956657
+      ],
+      "xclip_seconds": 0.5387566089630127,
+      "clip_seconds": 1.657989740371704
+    },
+    {
+      "clip": 2,
+      "object": 1,
+      "frames": 175,
+      "first_frame": 5,
+      "last_frame": 179,
+      "xclip_label": "bicycle",
+      "xclip_conf": 0.5998785495758057,
+      "clip_label": "walking",
+      "clip_conf": 0.6399115920066833,
+      "xclip_probs": [
+        0.19369232654571533,
+        0.5998785495758057,
+        0.12284716218709946,
+        0.08358190953731537
+      ],
+      "clip_probs": [
+        0.6399115920066833,
+        0.01357334665954113,
+        0.3236469030380249,
+        0.022868217900395393
+      ],
+      "xclip_seconds": 0.5274007320404053,
+      "clip_seconds": 1.6500566005706787
+    },
+    {
+      "clip": 2,
+      "object": 0,
+      "frames": 103,
+      "first_frame": 6,
+      "last_frame": 179,
+      "xclip_label": "bicycle",
+      "xclip_conf": 0.9296239018440247,
+      "clip_label": "bicycle",
+      "clip_conf": 0.6835778951644897,
+      "xclip_probs": [
+        0.031458836048841476,
+        0.9296239018440247,
+        0.01191250141710043,
+        0.027004750445485115
+      ],
+      "clip_probs": [
+        0.1617354452610016,
+        0.6835778951644897,
+        0.12618377804756165,
+        0.028502825647592545
+      ],
+      "xclip_seconds": 0.5751116275787354,
+      "clip_seconds": 1.6568889617919922
+    },
+    {
+      "clip": 3,
+      "object": 1,
+      "frames": 150,
+      "first_frame": 0,
+      "last_frame": 149,
+      "xclip_label": "walking",
+      "xclip_conf": 0.46074235439300537,
+      "clip_label": "walking",
+      "clip_conf": 0.8275831937789917,
+      "xclip_probs": [
+        0.46074235439300537,
+        0.45035335421562195,
+        0.05147535353899002,
+        0.03742897883057594
+      ],
+      "clip_probs": [
+        0.8275831937789917,
+        0.06410713493824005,
+        0.06466358155012131,
+        0.04364609345793724
+      ],
+      "xclip_seconds": 0.5304751396179199,
+      "clip_seconds": 1.69917631149292
+    },
+    {
+      "clip": 3,
+      "object": 2,
+      "frames": 122,
+      "first_frame": 0,
+      "last_frame": 121,
+      "xclip_label": "walking",
+      "xclip_conf": 0.511509895324707,
+      "clip_label": "walking",
+      "clip_conf": 0.795879602432251,
+      "xclip_probs": [
+        0.511509895324707,
+        0.37861987948417664,
+        0.05545932054519653,
+        0.05441094562411308
+      ],
+      "clip_probs": [
+        0.795879602432251,
+        0.062159180641174316,
+        0.09707389771938324,
+        0.04488738998770714
+      ],
+      "xclip_seconds": 0.5179896354675293,
+      "clip_seconds": 1.722433090209961
+    },
+    {
+      "clip": 3,
+      "object": 0,
+      "frames": 123,
+      "first_frame": 4,
+      "last_frame": 126,
+      "xclip_label": "bicycle",
+      "xclip_conf": 0.9329180717468262,
+      "clip_label": "bicycle",
+      "clip_conf": 0.7419092059135437,
+      "xclip_probs": [
+        0.026002097874879837,
+        0.9329180717468262,
+        0.022945374250411987,
+        0.018134480342268944
+      ],
+      "clip_probs": [
+        0.045207805931568146,
+        0.7419092059135437,
+        0.19909751415252686,
+        0.013785508461296558
+      ],
+      "xclip_seconds": 0.5273594856262207,
+      "clip_seconds": 1.655440092086792
+    },
+    {
+      "clip": 4,
+      "object": 0,
+      "frames": 154,
+      "first_frame": 26,
+      "last_frame": 179,
+      "xclip_label": "vehicle",
+      "xclip_conf": 0.45463165640830994,
+      "clip_label": "vehicle",
+      "clip_conf": 0.7998427748680115,
+      "xclip_probs": [
+        0.25928977131843567,
+        0.052337534725666046,
+        0.23374108970165253,
+        0.45463165640830994
+      ],
+      "clip_probs": [
+        0.13281038403511047,
+        0.007668840233236551,
+        0.05967794731259346,
+        0.7998427748680115
+      ],
+      "xclip_seconds": 0.5218987464904785,
+      "clip_seconds": 1.657545566558838
+    },
+    {
+      "clip": 4,
+      "object": 1,
+      "frames": 69,
+      "first_frame": 26,
+      "last_frame": 179,
+      "xclip_label": "bicycle",
+      "xclip_conf": 0.8707523345947266,
+      "clip_label": "bicycle",
+      "clip_conf": 0.7666537761688232,
+      "xclip_probs": [
+        0.03859496861696243,
+        0.8707523345947266,
+        0.04434522986412048,
+        0.04630753770470619
+      ],
+      "clip_probs": [
+        0.029800131916999817,
+        0.7666537761688232,
+        0.1890183687210083,
+        0.014527765102684498
+      ],
+      "xclip_seconds": 0.5198864936828613,
+      "clip_seconds": 1.6557722091674805
+    }
+  ]
+}
