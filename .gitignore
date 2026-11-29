@@ -1,0 +1,15 @@
+# environments and caches
+.venv/
+__pycache__/
+*.pyc
+# large / generated artefacts (not needed to read or run the code; see README for data and checkpoints)
+data/
+outputs/
+checkpoints/
+TAO/
+*.zip
+*.mp4
+*.npy
+*.pkl
+# keep small result figures and docs
+!docs/**

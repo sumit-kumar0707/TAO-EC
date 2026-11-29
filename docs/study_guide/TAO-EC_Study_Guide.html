@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TAO-EC Study Guide</title>
+<style>
+  @page { size: A4; margin: 18mm 17mm 18mm 17mm; }
+  body { font-family: Calibri, "Segoe UI", Arial, sans-serif; font-size: 11.5pt; line-height: 1.45; color: #222; }
+  h1 { font-size: 24pt; color: #156E6C; margin: 0 0 4pt; }
+  h2 { font-size: 16pt; color: #156E6C; border-bottom: 2px solid #156E6C; padding-bottom: 3pt; margin: 22pt 0 8pt; page-break-after: avoid; }
+  h3 { font-size: 12.5pt; color: #1F4E79; margin: 14pt 0 4pt; page-break-after: avoid; }
+  p { margin: 0 0 7pt; }
+  ul, ol { margin: 0 0 8pt 18pt; padding: 0; }
+  li { margin-bottom: 3pt; }
+  table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt; font-size: 10.5pt; page-break-inside: avoid; }
+  th, td { border: 1px solid #bbb; padding: 4pt 6pt; vertical-align: top; }
+  th { background: #D9EAE8; text-align: left; }
+  td.n, th.n { text-align: right; }
+  .say { background: #FDF3D7; border-left: 4px solid #E0B040; padding: 6pt 9pt; margin: 8pt 0 10pt; page-break-inside: avoid; }
+  .say b { color: #7a5200; }
+  .note { background: #EEF5F4; border-left: 4px solid #156E6C; padding: 6pt 9pt; margin: 8pt 0 10pt; page-break-inside: avoid; }
+  .warn { background: #FBE9E7; border-left: 4px solid #C0392B; padding: 6pt 9pt; margin: 8pt 0 10pt; page-break-inside: avoid; }
+  .eq { font-family: "Cambria Math", "Times New Roman", serif; font-style: italic; text-align: center; margin: 6pt 0 8pt; font-size: 12pt; }
+  code, .code { font-family: Consolas, "Courier New", monospace; font-size: 10pt; background: #f3f3f3; padding: 0 3px; }
+  figure { margin: 8pt 0 12pt; text-align: center; page-break-inside: avoid; }
+  figure img { max-width: 100%; border: 1px solid #ccc; }
+  figcaption { font-size: 10pt; color: #555; margin-top: 3pt; }
+  .cover { text-align: center; margin-top: 120pt; }
+  .cover .t { font-size: 28pt; color: #156E6C; font-weight: bold; }
+  .cover .s { font-size: 14pt; color: #444; margin-top: 10pt; }
+  .cover .m { font-size: 12pt; color: #666; margin-top: 60pt; line-height: 1.8; }
+  .pb { page-break-before: always; }
+  .qa dt { font-weight: bold; margin-top: 8pt; color: #1F4E79; }
+  .qa dd { margin: 2pt 0 0 0; }
+  .small { font-size: 10pt; color: #555; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="t">TAO-EC<br>Event-Aware Granular Video Anomaly Detection and Classification</div>
+  <div class="s">Study guide: the whole project explained from scratch</div>
+  <div class="m">Sumit Kumar &nbsp;|&nbsp; Roll 2301220<br>Indian Institute of Information Technology Guwahati<br>Based on: Huang et al., <i>Track Any Anomalous Object: A Granular Video Anomaly Detection Pipeline</i>, CVPR 2025</div>
+  <div class="m small">How to use this guide: read Parts 1 to 4 to understand the pipeline, Part 5 for the novelty and the related work, Part 6 for every metric, Part 7 for the results and what they mean, Part 9 for the questions your instructor may ask. Yellow boxes are "how to say it" lines you can use when you explain.</div>
+</div>
+
+<h2 class="pb">Contents</h2>
+<ol>
+  <li>The problem: video anomaly detection, and why "granular"</li>
+  <li>The base paper: TAO (CVPR 2025) in plain words</li>
+  <li>What I built: TAO-EC, scope and rules I followed</li>
+  <li>The architecture, stage by stage (with parameters and code locations)</li>
+  <li>Novelty: what is new, what is reused, and whether the same work exists</li>
+  <li>Every metric explained, with intuition and small examples</li>
+  <li>Datasets and the results, with what each number means</li>
+  <li>Engineering: hardware, substitutions, timings, the dashboard</li>
+  <li>Limitations and honest caveats</li>
+  <li>Likely questions from the instructor, with answers</li>
+  <li>Extra background: the models used (Mask R-CNN, RAFT, CLIP, SAM2, X-CLIP, GMM, kNN)</li>
+  <li>Glossary</li>
+</ol>
+
+<h2>1. The problem: video anomaly detection, and why "granular"</h2>
+<p><b>Video anomaly detection (VAD)</b> means looking at a video, usually CCTV, and finding moments where something unusual happens: a person falls, a cyclist rides on a pedestrian-only walkway, a car drives through a crowd, two people fight. "Unusual" is defined relative to what the camera normally sees. A cyclist is normal on a road and anomalous on a footpath.</p>
+<p>Most VAD methods work at the <b>frame level</b>: they output one anomaly score per frame and say "frame 97 is abnormal". That tells a security operator <i>when</i>, but not <i>where</i> in the frame or <i>which object</i>. Some methods produce a rough heat-map. The TAO paper argues that this is too coarse and proposes <b>granular</b> VAD: output a precise <b>pixel mask</b> for each anomalous object in every frame, and keep the same <b>track id</b> for that object over time.</p>
+<p>My project goes one step further and asks <b>what</b> the anomaly is: a fall, a fight, a road accident, a cyclist. So the final output per object is: mask + track id + event label + score. That is the "EC" in TAO-EC: Event-aware Classification.</p>
+<div class="say"><b>How to say it:</b> "Classic anomaly detection answers 'when'. TAO answers 'when and exactly where, which pixels'. My project adds 'what': an event label for every tracked anomalous object, with zero training."</div>
+
+<h3>Why is VAD hard?</h3>
+<ul>
+  <li>Anomalies are rare and open-ended. You cannot collect examples of every possible anomaly, so most methods learn only from <b>normal</b> video and flag whatever does not fit. This is called one-class or unsupervised VAD.</li>
+  <li>The same action can be normal or abnormal depending on the scene (cycling on a road vs. a footpath).</li>
+  <li>Objects are small in CCTV (a person in Ped2 is about 30 pixels tall), so pixel-level masks are difficult.</li>
+  <li>Frame-level labels in datasets are cheap, pixel-level ground truth is rare. UCSD Ped2 is one of the few datasets with pixel masks, which is why TAO and I evaluate on it.</li>
+</ul>
+
+<h2>2. The base paper: TAO (CVPR 2025) in plain words</h2>
+<p><b>Title:</b> Track Any Anomalous Object: A Granular Video Anomaly Detection Pipeline (Huang et al., CVPR 2025). <b>Core idea:</b> do not train a new segmentation network for anomalies. Instead, reuse three existing pieces: (1) an object detector to get boxes, (2) an existing per-object anomaly scorer (AI-VAD) to decide which boxes are anomalous, and (3) the Segment Anything Model 2 (SAM2) video predictor to turn those boxes into precise masks and track them. Between (2) and (3) they add a small <b>robust filtering</b> algorithm that removes one-off false alarms before prompting SAM2.</p>
+<p>The paper's two equations:</p>
+<p class="eq">B = { b<sub>i</sub> | A(b<sub>i</sub>) &gt; τ }</p>
+<p class="eq">S = M({ (c<sub>j</sub>, b<sub>j</sub>, f<sub>i</sub>) })</p>
+<p>Read them as: <i>B</i> is the set of boxes whose anomaly score <i>A</i> is above the threshold τ. <i>S</i> is the set of masks produced by SAM2 (<i>M</i>) when given centre points <i>c</i>, boxes <i>b</i> and the frames <i>f</i> as prompts.</p>
+<p><b>What the paper claims:</b> on UCSD Ped2 it reports pixel-level AUROC 75.1, AP 50.8, F1 64.1, and object-level RBDC 83.6 / TBDC 93.2, better than the previous best methods. On ShanghaiTech RBDC 62.1 / TBDC 85.4. They use Detectron2 for boxes, FlowNet2 for optical flow, SAM2 (Hiera Base+) at 1024 px, and an RTX 4090 GPU.</p>
+<div class="note"><b>Important thing I found in their code:</b> there is <b>no gradient training anywhere</b>. The "partial fine-tuning" mentioned in the paper is only the fitting of a Gaussian Mixture Model and a nearest-neighbour index on features of normal training videos. All neural networks are frozen, pretrained models. This is why my project could be done inference-only and is a faithful reproduction, not a simplification.</div>
+
+<h2>3. What I built: TAO-EC, scope and rules I followed</h2>
+<p><b>TAO-EC</b> = a re-implementation of the TAO pipeline that runs end to end on a normal laptop CPU with pip-installable models, plus an event-classification stage that gives each tracked anomalous object a zero-shot label, plus a web dashboard to run it and show the results.</p>
+<p><b>Rules I set for myself (and kept):</b></p>
+<ul>
+  <li><b>No training, no fine-tuning.</b> Every network is used with its public pretrained weights. The only "fitting" is the GMM and kNN index on normal footage, exactly as in TAO.</li>
+  <li><b>No GPU required.</b> Everything runs on a Ryzen 5 laptop with 16 GB RAM. The same code auto-selects CUDA when it exists (I also ran it on a free Colab T4 to get numbers on all 12 Ped2 clips with the paper's larger SAM2 model).</li>
+  <li><b>Honest numbers.</b> Every number in the report, slides, poster and dashboard is measured by my scripts and logged in <code>docs/DEVLOG.md</code>. Where my setting differs from the paper (fewer clips, smaller SAM2), it is written next to the number.</li>
+</ul>
+<p><b>Deliverables:</b> code in <code>tao_ec/</code> and <code>scripts/</code> (one script per stage), the web dashboard in <code>web/</code>, the Colab notebook, demo videos, the report, slides and poster.</p>
+
+<h2 class="pb">4. The architecture, stage by stage</h2>
+<figure><img src="../../outputs/report/fig_architecture_simple.png" style="max-height: 480px"><figcaption>Figure 1. TAO-EC pipeline. Teal = TAO stages reproduced with pretrained models; yellow = my addition.</figcaption></figure>
+
+<h3>Stage 0. Input and frame extraction</h3>
+<p>Input is a video (or a folder of frames) plus a <b>normal-behaviour reference</b> from the same camera. On Ped2 the reference is the official training set (16 clips of only pedestrians). For a new video, the user gives a short normal clip; if none is given, the first 30 % of the video is assumed normal. Frames are extracted with OpenCV and, for the demo, resized to 640 px wide. <span class="small">Code: <code>scripts/stage1_prepare_ped2.py</code>, <code>scripts/demo.py</code> (extract_frames).</span></p>
+
+<h3>Stage 1. Object detection: frames → boxes</h3>
+<p>A <b>Mask R-CNN with ResNet-50 FPN backbone</b> (torchvision, COCO weights, frozen) runs on every frame and returns bounding boxes for people, bicycles, cars and so on (confidence ≥ 0.5). The paper used Detectron2, which is the same architecture but a harder-to-install library. For the Ped2 benchmark I used the <b>authors' released boxes</b> so that my numbers are comparable; I checked that my torchvision boxes match theirs for 97.7 % of objects at IoU &gt; 0.5. <span class="small">Code: <code>tao_ec/boxes.py</code>, <code>scripts/stage2_boxes.py</code>, <code>scripts/compare_boxes.py</code>.</span></p>
+<p><b>Why boxes first?</b> Because the anomaly scorer works per object. It needs a crop of each object to compute motion and appearance features.</p>
+
+<h3>Stage 2. Attribute anomaly scoring (the AI-VAD scorer): boxes → scores</h3>
+<p>This is the part that decides which objects are anomalous. It comes from the paper <i>Attribute-based Representations for Accurate and Interpretable Video Anomaly Detection</i> (AI-VAD, Reiss &amp; Hoshen, 2022), which TAO reuses. For every box it computes three "attributes":</p>
+<ol>
+  <li><b>Velocity:</b> optical flow between the previous and the current frame (I use RAFT-small from torchvision, or the fast DIS flow from OpenCV; the paper used FlowNet2). Inside the box, the flow vectors are summarised into a histogram of magnitudes over 8 orientation bins. A cyclist moves faster than walkers, so the histogram looks different.</li>
+  <li><b>Appearance:</b> the box crop is encoded by <b>CLIP ViT-B/16</b> into a 512-dimensional feature vector. A bicycle or a cart looks different from a pedestrian.</li>
+  <li><b>Pose</b> (Ped2 only): human keypoints provided with the authors' data. I used them when available; on new videos only velocity and appearance are used.</li>
+</ol>
+<p><b>How a score is produced without training.</b> On the normal reference:</p>
+<ul>
+  <li>a <b>Gaussian Mixture Model</b> with 2 components is fitted on the velocity histograms. For a new box, the GMM gives a log-likelihood; low likelihood = unusual motion. The score is the negative log-likelihood.</li>
+  <li>a <b>k-nearest-neighbour index</b> (faiss) is built on the CLIP features. For a new box, the score is the squared distance to its nearest normal feature; far = unusual appearance.</li>
+</ul>
+<p>Each attribute score is <b>min-max normalised</b> using calibration values from the normal set (leave-one-chunk-out, so normal data is not scored against itself), and the normalised scores are summed: <i>s<sub>i</sub></i> = velocity + appearance (+ pose). A box is anomalous when <i>s<sub>i</sub></i> &gt; τ, with τ = 1.5. Overlapping anomalous boxes are merged. <span class="small">Code: <code>tao_ec/features.py</code>, <code>tao_ec/scoring.py</code>, <code>scripts/stage3_features.py</code>, <code>stage4_score.py</code>, <code>stage5_anomalous_boxes.py</code>.</span></p>
+<div class="say"><b>How to say it:</b> "The scorer learns what normal motion and normal appearance look like from normal footage only, with a GMM and nearest neighbours. Anything far from normal gets a high score. There is no classifier for 'anomaly' and no training of any network."</div>
+<figure><img src="../../outputs/stage5_overlay_grid.jpg" style="max-height: 260px"><figcaption>Figure 2. Anomalous boxes after scoring on Ped2 (red = score above τ): cyclists and a cart are flagged, pedestrians are not.</figcaption></figure>
+
+<h3>Stage 3. Robust filtering (TAO Algorithm 1): anomalous boxes → SAM2 prompts and ids</h3>
+<p>Single-frame scores are noisy: a pedestrian may get one high score in one frame. TAO therefore requires that an anomalous box <b>persists</b>: it must appear in at least <b>m = 3</b> of the last <b>k = 5</b> frames (matched by IoU ≥ 0.3 or centre distance ≤ 20 px). Only then does it become an object. Each object gets an <b>id</b>, and a new SAM2 prompt (box + centre point) is sent every <b>5 frames</b> while it stays anomalous. I ported this logic into a "prompt planner" so I can inspect identities without running SAM2. <span class="small">Code: <code>tao_ec/sam2_track.py</code> (plan_prompts), <code>scripts/check_plan.py</code>, <code>viz_prompts.py</code>.</span></p>
+
+<h3>Stage 4. Segmentation and tracking with SAM2: prompts → masks</h3>
+<p><b>SAM2</b> (Segment Anything Model 2, Meta 2024) is a promptable video segmentation model. You give it a box or a point on one frame, and it returns a pixel mask and then <b>propagates</b> that mask through the video using a memory of previous frames. TAO uses it frozen. I use SAM2.1 <b>Tiny at 512 px</b> on the CPU (3 s/frame; the paper's Base+ at 1024 px takes 25 s/frame on CPU) and Base+ at 1024 on the Colab GPU. The output is one mask per object per frame. <span class="small">Code: <code>tao_ec/sam2_track.py</code>, <code>scripts/stage6_sam2.py</code>.</span></p>
+<figure><img src="../../outputs/viz_gt_tau1.5_tiny_512_v2_clip02.jpg" style="max-height: 300px"><figcaption>Figure 3. Ped2 clip 02: SAM2 masks produced by my pipeline (colour) against the ground-truth mask (outline) on three frames.</figcaption></figure>
+
+<h3>Stage 5. Event classification with X-CLIP (my addition): tracked object → event label</h3>
+<p>For each tracked object I cut a <b>context-padded square crop</b> around its mask in every frame (crop side = twice the box side, at least 96 px, so a small cyclist still has some surroundings), sample <b>8 frames</b> evenly, and feed them to <b>X-CLIP</b> (Microsoft, 2022), a video-text model pretrained on Kinetics-400 that maps a short video and a sentence into the same embedding space. I write several sentences per class ("a person falling down to the ground", "a person collapsing and lying on the floor" for <i>fall</i>, and so on). X-CLIP gives a similarity between the clip and each sentence; a softmax over all sentences gives a probability per sentence, and the probabilities of the sentences of one class are summed (<b>prompt ensembling</b>). The class with the largest mass is the label, its mass is the score.</p>
+<p class="eq">e<sub>j</sub> = argmax<sub>c</sub> Σ<sub>p in c</sub> softmax( X(S<sub>j</sub>) · T<sub>p</sub> )</p>
+<p>Two prompt sets exist: <b>events</b> (normal / fall / fight / accident) for CCTV-style videos and <b>ped2</b> (walking / bicycle / skateboard / vehicle) for the Ped2 benchmark. <span class="small">Code: <code>tao_ec/events.py</code>, <code>scripts/stage8_events_ped2.py</code>, <code>stage9_eval_events.py</code>.</span></p>
+<div class="warn"><b>Be precise about the score.</b> It is a <i>zero-shot similarity</i> turned into a softmax, not a calibrated probability. "fall 0.94" means "much more similar to the fall sentences than to the others", not "94 % chance". Say this before the instructor asks.</div>
+
+<h3>Stage 6. Output</h3>
+<p>Per frame and per object: pixel mask, track id, event label, score, anomaly flag; per video: timings and FPS, an annotated video, <code>results.json</code>, and <code>overlays.json</code> (boxes and mask polygons) for the dashboard.</p>
+
+<h2 class="pb">5. Novelty: what is new, what is reused, does the same work exist?</h2>
+<h3>5.1 What is reused (and I say so)</h3>
+<ul>
+  <li>The pipeline design and Algorithm 1 are from the TAO paper.</li>
+  <li>The attribute scorer is AI-VAD; detector, flow, CLIP, SAM2 and X-CLIP are public pretrained models.</li>
+</ul>
+<h3>5.2 What is new in TAO-EC</h3>
+<ol>
+  <li><b>Per-object event classification, zero-shot.</b> TAO stops at "this object is anomalous". I add "and it is a fall / fight / accident / cyclist", using a frozen video-text model on the tracked object's own clip, with prompt ensembling. No labelled anomaly data is needed.</li>
+  <li><b>Zero-shot label rejection.</b> If the classifier says a track is a normal activity ("walking"), the track is dropped. This turns the classifier into a second filter and removed pedestrian false positives that sit beside cyclists: on Ped2 clips 1 to 4, RBDC rose from 49.2 to 60.6.</li>
+  <li><b>Tracker fixes to Algorithm 1</b> (found by looking at failure cases):
+    <ul>
+      <li><i>Gap-scaled identity association:</i> the released code links a box to an existing id only within 20 px. A fast cyclist moves more than that between sparse prompts and was given 4 ids in one clip. I scale the allowed distance with the number of frames since the id was last seen (20 px per frame, capped at 80). Objects per clip went from 2/4/5/2 to 1/3/3/2 (ground truth 1/1/2/2).</li>
+      <li><i>Backward propagation:</i> SAM2 is also propagated backwards from the first prompt, so the frames before the object was confirmed anomalous also get masks. Pixel AUROC 88.7 → 98.3.</li>
+      <li><i>Entry filter:</i> objects first seen at the frame border are entering the scene and cannot exist before that frame, so backward masks before the entry frame are removed. This repaired the RBDC drop caused by backward propagation.</li>
+      <li><i>Mean-logit detection scores:</i> the authors' export writes a constant score of 1 for every detection; I export the mean SAM2 mask logit so the RBDC/TBDC curves have a real ranking (RBDC 38.3 → 49.2 on the same masks).</li>
+    </ul>
+  </li>
+  <li><b>Inference-only, CPU-feasible reproduction</b> with pip-only models, with every substitution measured (boxes match 97.7 %; oracle-prompt experiment shows the SAM2 stage reaches RBDC 92.4 / TBDC 93.4 on 12 clips vs the paper's 83.6 / 93.2).</li>
+  <li><b>Evaluation of the event stage</b> on a 40-clip mini-set with a CLIP frame-average baseline, and a <b>web dashboard</b> that runs the pipeline on uploaded videos and shows masks, labels, timelines and metrics.</li>
+</ol>
+<div class="say"><b>How to say it:</b> "The components exist; the contribution is the combination and the measurement: a granular anomaly pipeline that also names the event, four concrete fixes to the released tracking algorithm with ablation numbers, and a reproduction anyone can run without a GPU."</div>
+
+<h3>5.3 Does the same work exist? (related work)</h3>
+<table>
+  <tr><th>Work</th><th>What it does</th><th>How TAO-EC differs</th></tr>
+  <tr><td>AI-VAD (Reiss &amp; Hoshen, 2022)</td><td>Per-object anomaly scores from velocity, pose and deep features; frame-level AUC 99.1 on Ped2.</td><td>I reuse it as the scorer; it gives no masks and no event label.</td></tr>
+  <tr><td>TAO (Huang et al., CVPR 2025)</td><td>Boxes → AI-VAD scores → robust filtering → SAM2 masks and tracks.</td><td>Base of my work. No event label, GPU-only setting, tracker issues fixed by me.</td></tr>
+  <tr><td>SAM2 (Ravi et al., 2024)</td><td>Promptable video segmentation with memory.</td><td>Used frozen as the mask/track engine.</td></tr>
+  <tr><td>CLIP (Radford et al., 2021); X-CLIP (Ni et al., ECCV 2022)</td><td>Image-text and video-text embeddings; zero-shot recognition from sentences.</td><td>CLIP gives my appearance features; X-CLIP gives the event labels.</td></tr>
+  <tr><td>LAVAD (Zanella et al., CVPR 2024)</td><td>Training-free VAD: captions each frame with a VLM, an LLM scores the captions.</td><td>Frame-level scores and text, no per-object masks, needs an LLM; mine is per object with masks.</td></tr>
+  <tr><td>VadCLIP (Wu et al., AAAI 2024), CLIP-TSA, UMIL</td><td>Weakly supervised VAD with CLIP features; video-level labels on UCF-Crime.</td><td>They train on labelled anomaly videos; I train nothing and work per object.</td></tr>
+  <tr><td>Holmes-VAD, HAWK (2024)</td><td>Multimodal LLMs that explain anomalies in text.</td><td>Heavy LLMs, frame/clip-level explanations; no pixel masks per object.</td></tr>
+  <tr><td>Street Scene / RBDC-TBDC (Ramachandra &amp; Jones, WACV 2020)</td><td>Defined the object-level metrics RBDC and TBDC.</td><td>I use their metric code via the authors' script.</td></tr>
+</table>
+<p><b>Answer to "does the same work exist?":</b> each piece exists, and "zero-shot VAD with vision-language models" is an active topic (LAVAD, VadCLIP). What I could not find is a pipeline that outputs, for each anomalous object, a <b>pixel mask, a persistent track id and a zero-shot event label</b> together, with no training, evaluated with both pixel-level and object-level metrics. That combination, plus the tracker fixes, is the specific contribution. It is a student-project-sized novelty, not a new model.</p>
+
+<h2 class="pb">6. Every metric explained</h2>
+<h3>6.1 Frame-level AUC (micro / macro)</h3>
+<p>Each test frame has a ground-truth label (normal or anomalous) and the pipeline gives it a score (the maximum object score in the frame). <b>AUC</b> (area under the ROC curve) measures how well the scores rank anomalous frames above normal ones, independent of any threshold: 1.0 = perfect ranking, 0.5 = random. <b>Micro</b> AUC pools all frames of all clips; <b>macro</b> AUC computes AUC per clip and averages. My scorer: 95.6 micro / 96.2 macro on 12 Ped2 clips (AI-VAD paper: 99.1). The gap comes from the substituted flow network and detector and the 4-vs-16 training clips on CPU runs.</p>
+
+<h3>6.2 Pixel-level AUROC, AP, PR-AUC, F1</h3>
+<p>Here every <b>pixel</b> of the ground-truth anomalous frames is a sample: label 1 if it is inside a GT anomaly mask, 0 otherwise; the prediction is the predicted mask (score 1 inside, 0 outside, or the SAM2 logit). Following the authors' code, these are computed <b>only over frames that are anomalous in the ground truth</b>.</p>
+<ul>
+  <li><b>AUROC:</b> ranking quality of pixels. High when the masks lie on the right objects.</li>
+  <li><b>AP (average precision)</b> = area under the precision-recall curve. More sensitive than AUROC when positives are rare (anomalous pixels are a tiny fraction of the image), so it drops quickly if masks are too big or on the wrong object. The authors call the PR-AUC "AUPRO"; it is numerically the same as AP here.</li>
+  <li><b>Precision</b> = of the pixels I marked anomalous, how many really are. <b>Recall</b> = of the truly anomalous pixels, how many I marked. <b>F1</b> = harmonic mean of the two at the chosen threshold.</li>
+</ul>
+<p><i>Tiny example:</i> the GT mask has 100 pixels. My mask has 150 pixels, 80 of them inside the GT. Precision = 80/150 = 0.53, recall = 80/100 = 0.80, F1 = 2·0.53·0.80/(0.53+0.80) = 0.64.</p>
+<div class="note"><b>Why is my pixel F1 (45) lower than the paper's (64) while my AUROC (93) is higher than theirs (75)?</b> F1 depends on the mask threshold and on missed objects: a cyclist that was never prompted contributes zero recall in every one of its frames. AUROC is a ranking measure and is forgiving about the threshold. Also my numbers are on clips 1 to 4, not 12, with a smaller SAM2. The oracle experiment shows the SAM2 stage itself is fine; the gap is in which objects get prompted.</div>
+
+<h3>6.3 Object-level RBDC and TBDC</h3>
+<p>Defined by Ramachandra &amp; Jones (2020) and used by TAO. They treat detections as <b>regions</b> (one mask in one frame) and <b>tracks</b> (the same object across frames).</p>
+<ul>
+  <li><b>RBDC (Region-Based Detection Criterion):</b> a predicted region is a true positive if it overlaps a GT region enough (IoU ≥ 0.1 in their code); detections are ranked by score, and RBDC is the area under the curve of "fraction of GT regions detected" versus "false-positive regions per frame", up to 1 false positive per frame. It rewards tight, correctly placed masks and punishes extra regions.</li>
+  <li><b>TBDC (Track-Based Detection Criterion):</b> same idea at the track level: a GT track counts as detected if at least a fraction (0.1) of its regions are hit. It rewards following each object through the video.</li>
+</ul>
+<p>Both are reported as percentages. Because they rank by score, the constant score 1 that the authors' export writes flattens the curve; my mean-logit export fixes that. <span class="small">Code: authors' <code>compute_tbdc_rbdc.py</code>, wrapped by <code>scripts/run_tbdc_rbdc.py</code>.</span></p>
+
+<h3>6.4 Classification metrics (event stage)</h3>
+<ul>
+  <li><b>Accuracy</b> = correct clips / all clips.</li>
+  <li><b>Per-class precision / recall / F1</b>, as above but per class. <b>Macro-F1</b> = average of the per-class F1, so a small class (fight) counts as much as a large one (normal).</li>
+  <li><b>Confusion matrix:</b> rows = true class, columns = predicted class. Reading mine: 4 of 8 fights were called "normal", 1 "fall", 1 "accident"; only 2 were called "fight".</li>
+</ul>
+<figure><img src="../../outputs/events/miniset_v2/confusion_xclip_mean.png" style="max-height: 300px"><figcaption>Figure 4. Confusion matrix of X-CLIP on the 40-clip event mini-set (rows true, columns predicted).</figcaption></figure>
+
+<h3>6.5 Speed: seconds per frame, FPS, latency</h3>
+<p><b>Seconds per frame</b> per stage, and <b>pipeline FPS</b> = frames / total seconds (excluding the normal reference). <b>Latency</b> is the time from input to output for one video. On CPU the detector is the bottleneck (3 s/frame); on a T4 the whole fall demo runs at 1.4 FPS.</p>
+
+<h3>6.6 IoU (used everywhere)</h3>
+<p><b>Intersection over Union</b> of two boxes or masks = overlap area / union area. 1 = identical, 0 = no overlap. Used for matching boxes between frames (0.3), for comparing my detector with the authors' (0.5), and in RBDC (0.1).</p>
+
+<h2 class="pb">7. Datasets and results, with meaning</h2>
+<h3>7.1 Datasets</h3>
+<table>
+  <tr><th>Dataset</th><th>Content</th><th>Ground truth</th><th>Use</th></tr>
+  <tr><td>UCSD Ped2</td><td>Fixed camera over a walkway; 16 training clips (2550 frames, only pedestrians), 12 test clips (2010 frames, 1648 anomalous). 240 × 360 grey.</td><td>Frame labels and pixel masks; anomalies = cyclists, skateboarders, carts.</td><td>Main benchmark: frame AUC, pixel and object metrics.</td></tr>
+  <tr><td>UR Fall</td><td>Indoor room camera; fall clips and daily-activity (ADL) clips.</td><td>Clip-level label (fall / normal).</td><td>8 fall + 8 normal in the event set; demo videos.</td></tr>
+  <tr><td>UCF-Crime</td><td>Real CCTV from the web; 8 fight, 8 road accident, 8 normal clips used.</td><td>Clip-level label.</td><td>Event set (total 40 clips).</td></tr>
+</table>
+
+<h3>7.2 Ped2 results</h3>
+<table>
+  <tr><th>Run</th><th>Setting</th><th class="n">Pixel AUROC</th><th class="n">AP</th><th class="n">F1</th><th class="n">RBDC</th><th class="n">TBDC</th></tr>
+  <tr><td>TAO paper</td><td>12 clips, 4090 GPU</td><td class="n">75.1</td><td class="n">50.8</td><td class="n">64.1</td><td class="n">83.6</td><td class="n">93.2</td></tr>
+  <tr><td>Oracle prompts (GT masks → SAM2)</td><td>12 clips, Colab T4, Base+ @1024</td><td class="n">97.1</td><td class="n">83.2</td><td class="n">54.3</td><td class="n">92.4</td><td class="n">93.4</td></tr>
+  <tr><td>Released tracker (v1), score = 1</td><td>12 clips, Colab T4, Base+</td><td class="n">52.8</td><td class="n">32.2</td><td class="n">16.7</td><td class="n">35.5</td><td class="n">50.1</td></tr>
+  <tr><td>v1: released tracker</td><td>clips 1–4, CPU, Tiny @512, logit scores</td><td class="n">88.8</td><td class="n">57.5</td><td class="n">35.5</td><td class="n">49.4</td><td class="n">76.0</td></tr>
+  <tr><td>+ gap-scaled id reuse</td><td>same</td><td class="n">88.7</td><td class="n">62.3</td><td class="n">37.8</td><td class="n">49.8</td><td class="n">72.0</td></tr>
+  <tr><td>+ backward propagation</td><td>same</td><td class="n">98.3</td><td class="n">65.8</td><td class="n">39.8</td><td class="n">34.2</td><td class="n">54.0</td></tr>
+  <tr><td>+ entry filter</td><td>same</td><td class="n">97.7</td><td class="n">67.7</td><td class="n">40.4</td><td class="n">49.2</td><td class="n">69.3</td></tr>
+  <tr><td><b>+ label rejection (TAO-EC final)</b></td><td>same</td><td class="n">93.0</td><td class="n"><b>71.8</b></td><td class="n"><b>45.2</b></td><td class="n"><b>60.6</b></td><td class="n">72.2</td></tr>
+</table>
+<p><b>How to read this:</b></p>
+<ul>
+  <li>The <b>oracle</b> row answers "is my SAM2 stage correct?": if the right objects are prompted, my masks reach RBDC 92.4 / TBDC 93.4, above the paper. So the reproduction of the segmentation/tracking stage is sound.</li>
+  <li>The <b>released tracker on 12 clips</b> is low because clips 10 to 12 get almost no prompts at τ = 1.5 (the scorer's scores for those anomalies are below threshold), and because of duplicated ids and constant scores. This is the main weakness inherited from the released code.</li>
+  <li>The <b>ablation</b> rows show each of my fixes: AP 57.5 → 71.8 and RBDC 49.4 → 60.6 on the same four clips. Backward propagation helps pixels but hurts RBDC until the entry filter repairs it; label rejection gives the largest object-level gain.</li>
+  <li>Frame-level AUC of the scorer: 95.6 (12 clips) / 98.6 (4-clip subset); AI-VAD paper 99.1.</li>
+</ul>
+
+<h3>7.3 Event classification results (40 clips)</h3>
+<table>
+  <tr><th>Method</th><th class="n">Accuracy</th><th class="n">Macro-F1</th><th>Notes</th></tr>
+  <tr><td>X-CLIP, first prompt set (one sentence per class)</td><td class="n">57.5 %</td><td class="n">0.58</td><td>v1</td></tr>
+  <tr><td><b>X-CLIP, prompt ensemble (mean over windows)</b></td><td class="n"><b>75.0 %</b></td><td class="n"><b>0.71</b></td><td>falls 7/8, accidents 7/8, fights 2/8, normal 14/16</td></tr>
+  <tr><td>CLIP frame-average baseline (no temporal model)</td><td class="n">75.0–77.5 %</td><td class="n">0.76–0.78</td><td>fights better (6/8), accidents 8/8</td></tr>
+</table>
+<p><b>Meaning:</b> prompt ensembling alone gave +17.5 points. Falls and accidents are recognised reliably; fights are not, because the UCF-Crime fight clips are low resolution with small people, and "two people close together" looks like normal activity to the model. The simpler CLIP baseline does as well as X-CLIP, which tells me the limit is the footage and the prompts, not the temporal model. On Ped2 the zero-shot classifier named 12 of 13 tracked objects "bicycle" and the cart "vehicle".</p>
+
+<h3>7.4 Demo videos</h3>
+<p>Fall clip (UR Fall): one tracked person, label "fall" with score 0.89 (CPU, 20 min) and 0.86 (T4, 142 s). Ped2 clip 01: the cyclist is labelled "bicycle 0.96"; with the released tracker it had 5 ids, with the fixed tracker 1.</p>
+
+<h2 class="pb">8. Engineering: hardware, substitutions, timings, dashboard</h2>
+<table>
+  <tr><th>Paper component</th><th>My substitute</th><th>Why / check</th></tr>
+  <tr><td>Detectron2 Mask R-CNN R50-FPN</td><td>torchvision Mask R-CNN R50-FPN (authors' boxes for the benchmark)</td><td>pip-only; 97.7 % box agreement at IoU 0.5</td></tr>
+  <tr><td>FlowNet2 optical flow</td><td>RAFT-small (torchvision) or DIS (OpenCV)</td><td>FlowNet2 needs custom CUDA kernels; RAFT 0.29 s/frame, DIS 0.008 s</td></tr>
+  <tr><td>faiss-GPU kNN</td><td>faiss-cpu</td><td>identical results</td></tr>
+  <tr><td>SAM2 Hiera Base+ at 1024 px</td><td>SAM2.1 Tiny at 512 px (CPU); Base+ at 1024 on Colab</td><td>25 s/frame vs 3 s/frame on CPU; both measured</td></tr>
+  <tr><td>RTX 4090</td><td>Ryzen 5 5625U laptop CPU, Colab T4</td><td>device auto-select</td></tr>
+</table>
+<table>
+  <tr><th>Stage</th><th>Laptop CPU</th><th>Colab T4</th></tr>
+  <tr><td>Mask R-CNN detector</td><td>3.0 s / frame</td><td>0.30 s / frame (with flow + CLIP)</td></tr>
+  <tr><td>Optical flow RAFT-small / DIS</td><td>0.29 s / 0.008 s</td><td>included</td></tr>
+  <tr><td>CLIP per crop</td><td>~0.2 s</td><td>0.15 s / frame (all crops)</td></tr>
+  <tr><td>SAM2 Tiny @512 / @1024 (CPU), Base+ @1024 (T4)</td><td>3 s / 25 s per frame</td><td>1.18 FPS</td></tr>
+  <tr><td>X-CLIP per object</td><td>0.5–0.9 s</td><td>0.07 s</td></tr>
+  <tr><td>Fall demo end-to-end (160 + 150 frames)</td><td>2028 s (0.11 FPS)</td><td>142 s (1.4 FPS)</td></tr>
+</table>
+<p><b>Dashboard</b> (<code>start_dashboard.bat</code> → http://127.0.0.1:8000): a FastAPI backend launches <code>scripts/demo.py</code> as a subprocess and reads its outputs; the browser draws the real masks and boxes from <code>overlays.json</code> on the original video, shows event cards, a clickable timeline, the tracking table, timings, a history of runs, the benchmark tables and a pipeline walkthrough. Nothing in the UI is computed by the UI; it only displays files written by the pipeline.</p>
+<figure><img src="../../outputs/web/shots/results_fall_web.png" style="max-height: 330px"><figcaption>Figure 5. Dashboard result page: live SAM2 mask, box and id on the original video, with the event timeline.</figcaption></figure>
+
+<h2>9. Limitations and honest caveats (say these yourself)</h2>
+<ul>
+  <li>Full-pipeline Ped2 numbers are on clips 1 to 4 with SAM2 Tiny on CPU; the 12-clip GPU run used the unfixed tracker. The ablation is therefore on a subset.</li>
+  <li>Clips 10 to 12 of Ped2 get almost no prompts at τ = 1.5: the attribute scorer, as released, under-scores those anomalies. Lowering τ to 1.0 recovers them at the cost of 3 false normal frames (tested on clips 1 to 4).</li>
+  <li>Pixel metrics follow the authors' convention (GT-anomalous frames only); on all frames they would be lower.</li>
+  <li>The event classes are only the ones I wrote prompts for; anything else is forced into the nearest class or shown as uncertain (score &lt; 0.5).</li>
+  <li>Event datasets have clip-level labels only, so the event stage is evaluated per clip, not per object.</li>
+  <li>SAM2 masks can go stale when an object leaves and a similar one enters; the normal reference must come from the same camera.</li>
+  <li>CPU speed (about 10 s per frame end to end) is far from real time.</li>
+</ul>
+
+<h2 class="pb">10. Likely questions from the instructor, with answers</h2>
+<dl class="qa">
+  <dt>What problem does the project solve?</dt><dd>Finding anomalous objects in video at pixel level, tracking them, and naming the event, without training anything.</dd>
+  <dt>What did you take from the paper and what is yours?</dt><dd>Pipeline design, Algorithm 1 and the scorer are from TAO/AI-VAD. Mine: the event stage with prompt ensembling and label rejection, four tracker fixes with ablation, the CPU reproduction with measured substitutions, the evaluation on an event set, and the dashboard.</dd>
+  <dt>Why no training? Isn't that a weakness?</dt><dd>It is the point of TAO and of zero-shot methods: anomalies are open-ended, so you cannot collect training data for all of them. Everything adapts to a camera through the normal reference only. The weakness is that performance depends on the pretrained models' domain.</dd>
+  <dt>Where does the anomaly decision happen?</dt><dd>In the attribute scorer: GMM on velocity and nearest-neighbour distance on CLIP features, both fitted on normal footage; a box is anomalous if the summed normalised score exceeds τ = 1.5. Code: <code>tao_ec/scoring.py</code>.</dd>
+  <dt>Where does the classification happen?</dt><dd>After SAM2 tracking, on each object's own crops: X-CLIP compares the 8-frame clip with text prompts per class. Code: <code>tao_ec/events.py</code>.</dd>
+  <dt>Why SAM2 and not a segmentation network trained for anomalies?</dt><dd>There is no training data for anomaly masks; SAM2 segments anything from a box prompt and tracks it with memory, so it turns a box-level decision into pixel masks for free.</dd>
+  <dt>Why is your F1 lower than the paper's?</dt><dd>F1 is threshold-dependent and punishes missed objects; my runs are on 4 clips with a smaller SAM2, and some anomalies are never prompted by the released scorer. AUROC, AP and RBDC are higher than the released tracker and the oracle shows the mask stage is sound.</dd>
+  <dt>What is RBDC in one sentence?</dt><dd>The fraction of ground-truth anomalous regions you detect, traded against false-positive regions per frame, as an area under that curve.</dd>
+  <dt>Why did backward propagation lower RBDC at first?</dt><dd>It created masks before an entering object had appeared, i.e. border junk; the entry filter removes masks before the entry frame and restores RBDC.</dd>
+  <dt>Why is the event score not a probability?</dt><dd>It is a softmax over similarities between a video embedding and sentence embeddings; it is relative, not calibrated. I label it "zero-shot score" everywhere.</dd>
+  <dt>Why are fights poorly recognised?</dt><dd>Low-resolution UCF-Crime clips with small people; X-CLIP sees "people close together". Better prompts, larger crops or a model trained on surveillance footage would be needed.</dd>
+  <dt>How long does it take?</dt><dd>About 10 s per frame on the laptop, 1.4 FPS on a T4. The detector is the CPU bottleneck.</dd>
+  <dt>Does the same work exist?</dt><dd>Components yes; zero-shot VAD with VLMs is active (LAVAD, VadCLIP). A per-object mask + id + zero-shot label pipeline evaluated with pixel and object metrics, I did not find.</dd>
+  <dt>How do you know your reproduction is faithful?</dt><dd>Boxes match the authors' 97.7 %; the oracle-prompt experiment reproduces their RBDC/TBDC on all 12 clips; the frame AUC is within 3.5 points of AI-VAD.</dd>
+  <dt>What would you do next?</dt><dd>Run the fixed tracker on all 12 clips on a GPU, tune τ per scene, improve fight prompts or crops, add per-object event ground truth, and speed up the detector for real-time use.</dd>
+  <dt>What is the role of the normal reference video?</dt><dd>It defines "normal" for that camera: the GMM and kNN are fitted on its features. Without it, the first 30 % of the input is assumed normal.</dd>
+  <dt>What are k and m in robust filtering?</dt><dd>A box must be anomalous in at least m = 3 of the last k = 5 frames before it becomes an object and is prompted to SAM2.</dd>
+</dl>
+
+<h2 class="pb">11. Extra background: the models used</h2>
+<h3>Mask R-CNN (He et al., 2017)</h3><p>A two-stage detector: a backbone (ResNet-50 with a Feature Pyramid Network) extracts features, a region-proposal network suggests boxes, and heads classify each box and refine it (and predict a mask, which I do not use). COCO weights know 80 classes including person, bicycle, car.</p>
+<h3>Optical flow: RAFT (Teed &amp; Deng, 2020) and DIS</h3><p>Optical flow is a vector per pixel describing how it moved between two frames. RAFT is a neural network that iteratively refines the flow; DIS (Dense Inverse Search) is a classical fast method in OpenCV. The velocity histogram only needs the magnitude and direction of motion inside each box, so the cheaper DIS is enough for the demo.</p>
+<h3>CLIP (Radford et al., 2021)</h3><p>Contrastive Language-Image Pre-training: an image encoder (ViT-B/16 here) and a text encoder trained so that matching image-text pairs have similar embeddings. I use the image embedding as a 512-d appearance descriptor; it separates "bicycle" from "person" without any training.</p>
+<h3>SAM2 (Ravi et al., 2024)</h3><p>Segment Anything Model 2: a Hiera image encoder, a prompt encoder (points, boxes), a mask decoder, and a memory bank with memory attention so that masks are propagated across video frames. Prompt on one frame, get masks on all frames. Sizes: Tiny, Small, Base+, Large; I use Tiny on CPU and Base+ on GPU.</p>
+<h3>X-CLIP (Ni et al., 2022)</h3><p>Extends CLIP to video: frame embeddings are mixed with a cross-frame attention module and a video-specific prompt generator, trained on Kinetics-400 action clips. Given 8 frames and some sentences, it gives video-text similarities, which makes zero-shot action recognition possible.</p>
+<h3>Gaussian Mixture Model</h3><p>A density model: the data is assumed to come from a few Gaussian "blobs" (2 here). After fitting on normal velocity histograms, a new sample far from all blobs gets low likelihood, i.e. a high anomaly score.</p>
+<h3>k-nearest neighbours with faiss</h3><p>faiss stores all normal feature vectors and finds the nearest one to a query quickly. The squared distance to the nearest normal feature is the appearance anomaly score (k = 1 as in AI-VAD).</p>
+<h3>Min-max normalisation and the threshold τ</h3><p>Each attribute score is mapped to roughly 0 to 1 using the minimum and maximum seen on normal calibration data, so velocity and appearance can be added. τ = 1.5 on the sum means "clearly above normal on at least one attribute, or moderately above on both".</p>
+
+<h2>12. Glossary</h2>
+<table>
+  <tr><th>Term</th><th>Meaning</th></tr>
+  <tr><td>VAD</td><td>Video anomaly detection.</td></tr>
+  <tr><td>Granular / pixel-level</td><td>Output is a mask of the exact pixels of the anomaly, not just a frame score.</td></tr>
+  <tr><td>Zero-shot</td><td>Recognising classes the model was never trained on, by describing them in text.</td></tr>
+  <tr><td>Prompt (SAM2)</td><td>A point or box telling SAM2 what to segment.</td></tr>
+  <tr><td>Prompt (X-CLIP)</td><td>A sentence describing a class.</td></tr>
+  <tr><td>Prompt ensembling</td><td>Several sentences per class; their probabilities are summed.</td></tr>
+  <tr><td>Propagation</td><td>SAM2 carrying a mask from the prompted frame to the following (or preceding) frames.</td></tr>
+  <tr><td>Track id</td><td>A number that stays with one object across frames.</td></tr>
+  <tr><td>Oracle prompts</td><td>Using ground-truth masks as prompts to measure the best the SAM2 stage can do.</td></tr>
+  <tr><td>Ablation</td><td>Adding or removing one component at a time to measure its effect.</td></tr>
+  <tr><td>Inference-only</td><td>Models are only run, never trained or fine-tuned.</td></tr>
+  <tr><td>Logit</td><td>The raw output of SAM2 before thresholding; positive = inside the mask.</td></tr>
+  <tr><td>IoU</td><td>Intersection over union, overlap measure between 0 and 1.</td></tr>
+  <tr><td>AUROC / AP / F1 / RBDC / TBDC</td><td>See Part 6.</td></tr>
+</table>
+<p class="small">All numbers in this guide are from the project's measured outputs (docs/DEVLOG.md, outputs/metrics, outputs/events, outputs/colab). Paper numbers are from Huang et al., CVPR 2025 and Reiss &amp; Hoshen, 2022.</p>
+</body>
+</html>

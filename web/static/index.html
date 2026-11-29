@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TAO-EC · Event-Aware Granular Video Anomaly Detection</title>
+<link rel="stylesheet" href="styles.css">
+<script src="vendor/chart.umd.js"></script>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">TAO<span>EC</span></div>
+      <div class="brand-sub">Event-Aware Granular<br>Video Anomaly Detection</div>
+    </div>
+    <nav class="nav">
+      <a href="#/dashboard" data-route="dashboard"><i>▦</i>Dashboard</a>
+      <a href="#/analyze" data-route="analyze"><i>▶</i>Video Analysis</a>
+      <a href="#/history" data-route="history"><i>≡</i>Results History</a>
+      <a href="#/benchmarks" data-route="benchmarks"><i>◆</i>Research Results</a>
+      <a href="#/pipeline" data-route="pipeline"><i>⇶</i>Pipeline Demo</a>
+    </nav>
+    <div class="sidebar-foot">
+      <div id="health" class="chip chip-muted">connecting…</div>
+      <div class="foot-note">Inference only · pretrained weights<br>Based on <em>Track Any Anomalous Object</em> (CVPR 2025)</div>
+    </div>
+  </aside>
+  <main class="main" id="main">
+    <div class="loading">Loading…</div>
+  </main>
+</div>
+<div id="toast" class="toast hidden"></div>
+<script src="app.js"></script>
+</body>
+</html>

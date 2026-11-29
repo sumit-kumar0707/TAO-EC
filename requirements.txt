@@ -1,0 +1,15 @@
+# TAO-EC pinned CPU-only environment (Python 3.10, Windows)
+# torch / torchvision are installed separately from the PyTorch CPU index (see scripts/setup_env.ps1)
+transformers>=4.56
+huggingface_hub
+sam2==1.1.0
+faiss-cpu
+opencv-python
+scikit-learn
+scipy
+numpy
+tqdm
+pillow
+av
+matplotlib
+pandas
